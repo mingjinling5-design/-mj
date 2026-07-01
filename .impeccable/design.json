@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-01T00:00:00.000+08:00",
+  "title": "Design System: 每日小花",
+  "extensions": {
+    "colorMeta": {
+      "primary-leaf": {
+        "role": "primary",
+        "displayName": "叶脉绿",
+        "canonical": "#2f6b4f",
+        "tonalRamp": ["#173326", "#23513c", "#2f6b4f", "#70b982", "#edf4e8"]
+      },
+      "soil": {
+        "role": "secondary",
+        "displayName": "土壤棕",
+        "canonical": "#80601d",
+        "tonalRamp": ["#35260d", "#5d4315", "#80601d", "#d69a57", "#fff4df"]
+      },
+      "surface-warm": {
+        "role": "neutral",
+        "displayName": "暖纸面",
+        "canonical": "#fffaf3",
+        "tonalRamp": ["#3b352e", "#6f675e", "#eadfcd", "#fbf7ef", "#fffaf3"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "页面标题和首屏主识别"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "说明文案、提示、记录摘要"
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-card",
+        "value": "0 14rpx 36rpx rgba(68, 54, 34, 0.07)",
+        "purpose": "首次说明和重点陪伴卡"
+      },
+      {
+        "name": "care-lift",
+        "value": "0 14rpx 40rpx rgba(68, 54, 34, 0.08)",
+        "purpose": "今日照看卡"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-quick",
+        "value": "180ms ease-out",
+        "purpose": "仅用于宽度、状态和轻反馈变化"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wechat-mobile",
+        "value": "小程序默认移动视口"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "用于保存记录、公开展示和关键继续动作。",
+      "html": "<button class=\"ds-btn-primary\">开始记录</button>",
+      "css": ".ds-btn-primary { background: #2f6b4f; color: #ffffff; min-height: 92rpx; padding: 0 28rpx; border: 0; border-radius: 999rpx; font-weight: 900; font-size: 30rpx; } .ds-btn-primary:active { background: #23513c; }"
+    },
+    {
+      "name": "Soft Chip",
+      "kind": "chip",
+      "refersTo": "chip-soft",
+      "description": "用于灵感、状态和低压力提示。",
+      "html": "<span class=\"ds-chip-soft\">灵感</span>",
+      "css": ".ds-chip-soft { display: inline-flex; align-items: center; min-height: 48rpx; padding: 6rpx 12rpx; background: #fff4df; color: #80601d; border-radius: 999rpx; font-size: 21rpx; font-weight: 900; }"
+    },
+    {
+      "name": "Default Card",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "承载主要模块内容。",
+      "html": "<section class=\"ds-card\"><div class=\"ds-card-title\">今日照看计划</div><p>写一点点就够。</p></section>",
+      "css": ".ds-card { background: #ffffff; color: #27241f; border: 1rpx solid #eadfcd; border-radius: 24rpx; padding: 22rpx; } .ds-card-title { font-size: 30rpx; line-height: 1.3; font-weight: 900; } .ds-card p { color: #6f675e; font-size: 26rpx; line-height: 1.5; margin: 8rpx 0 0; }"
+    },
+    {
+      "name": "Pot Decoration",
+      "kind": "custom",
+      "refersTo": "pot-decoration",
+      "description": "花盆附近的小尺寸解锁印记，用于表达养成进度。",
+      "html": "<span class=\"ds-pot-decor\">芽</span>",
+      "css": ".ds-pot-decor { display: inline-flex; align-items: center; justify-content: center; width: 44rpx; height: 44rpx; background: #edf4e8; color: #2f6b4f; border: 2rpx solid #cfe4c4; border-radius: 999rpx; font-size: 22rpx; font-weight: 900; }"
+    },
+    {
+      "name": "Garden Vibe Card",
+      "kind": "card",
+      "refersTo": "garden-vibe",
+      "description": "公开花园的低压力互动摘要。",
+      "html": "<section class=\"ds-garden-vibe\"><div class=\"ds-vibe-kicker\">花园氛围</div><div class=\"ds-vibe-title\">公开花园今天偏轻快</div><p>可以只点个赞，或者留一句很短的温柔评论。</p></section>",
+      "css": ".ds-garden-vibe { background: #eff7f4; color: #27241f; border: 1rpx solid #cfe5dc; border-radius: 24rpx; padding: 22rpx; } .ds-vibe-kicker { color: #766f63; font-size: 22rpx; font-weight: 900; } .ds-vibe-title { margin-top: 6rpx; font-size: 30rpx; line-height: 1.32; font-weight: 900; } .ds-garden-vibe p { color: #3b352e; font-size: 25rpx; line-height: 1.5; font-weight: 800; margin: 14rpx 0 0; }"
+    },
+    {
+      "name": "Theme Garden Card",
+      "kind": "card",
+      "refersTo": "theme-garden",
+      "description": "本地主题活动花园卡。",
+      "html": "<section class=\"ds-theme-garden\"><div class=\"ds-theme-kicker\">今日主题 · 轻轻开心</div><div class=\"ds-theme-title\">今日小确幸花园</div><p>找找那些让人嘴角上扬的小事。</p></section>",
+      "css": ".ds-theme-garden { background: #fff8ea; color: #27241f; border: 1rpx solid #ead9ad; border-radius: 24rpx; padding: 22rpx; } .ds-theme-kicker { color: #80601d; font-size: 22rpx; font-weight: 900; } .ds-theme-title { margin-top: 6rpx; font-size: 30rpx; line-height: 1.32; font-weight: 900; } .ds-theme-garden p { color: #3b352e; font-size: 25rpx; line-height: 1.45; font-weight: 900; margin: 14rpx 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "口袋里的小花盆",
+    "overview": "每日小花的界面像一个温暖、干净、可随手打开的小花盆工作台。它要帮助用户快速写下一件真实小事，而不是把记录变成任务管理。",
+    "keyCharacteristics": [
+      "暖色底、叶绿主行动、土壤色辅助状态。",
+      "大圆角和胶囊按钮用于降低压力，但卡片半径保持克制。",
+      "文案轻松可爱，状态说明清楚直接。"
+    ],
+    "rules": [
+      {
+        "name": "The One Leaf Rule",
+        "body": "叶脉绿只用于真正可行动、已完成或当前选中，不用来铺满页面。",
+        "section": "colors"
+      },
+      {
+        "name": "The No Fake Magic Rule",
+        "body": "涉及 AI、云端、审核、订阅和海报能力时，颜色不能暗示已经接入真实能力，必须配合文案说明本地边界。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do 保持主记录流程在首屏内清楚可见。",
+      "Do 用叶脉绿表达行动和完成，用土壤色表达灵感和补写。"
+    ],
+    "donts": [
+      "Don't 使用强打卡、排行榜、连续失败惩罚和焦虑型成长系统。",
+      "Don't 使用厚重深色科技风、紫蓝渐变、玻璃拟态或营销落地页式英雄区。"
+    ]
+  }
+}

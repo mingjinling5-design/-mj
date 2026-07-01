@@ -1,0 +1,14 @@
+{
+  "description": "Daily Bloom mini program prototype",
+  "appid": "touristappid",
+  "projectname": "daily-bloom",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false,
+    "enhance": true
+  }
+}

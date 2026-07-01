@@ -1,0 +1,681 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Daily Bloom Browser Preview API",
+    "version": "preview-api-v1",
+    "description": "Local browser preview API for Daily Bloom. This specification is for local development and frontend handoff only. It is not a production WeChat cloud API contract."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4173",
+      "description": "Local browser preview server"
+    }
+  ],
+  "x-scope": "browser-local-preview",
+  "x-local-only": true,
+  "x-boundary": "These endpoints are for the local browser preview only. They do not prove WeChat DevTools compile, real AppID, cloud sync, official content safety, subscription messages, system share, canvas poster, save-album, or real AI readiness.",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Read a lightweight local preview health report without building the full snapshot.",
+        "operationId": "getPreviewHealth",
+        "x-stateChange": "read",
+        "responses": {
+          "200": {
+            "description": "Local preview health report.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "tags": ["snapshot"],
+        "summary": "Read the full browser preview snapshot.",
+        "operationId": "getPreviewState",
+        "x-stateChange": "read",
+        "responses": {
+          "200": {
+            "description": "Full local preview snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backup": {
+      "get": {
+        "tags": ["backup"],
+        "summary": "Export the local preview backup text and preview summary.",
+        "operationId": "getPreviewBackup",
+        "x-stateChange": "read",
+        "responses": {
+          "200": {
+            "description": "Backup export text and summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackupResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback": {
+      "get": {
+        "tags": ["feedback"],
+        "summary": "Read the local internal-testing feedback center summary and latest feedback items.",
+        "operationId": "getPreviewFeedback",
+        "x-stateChange": "read",
+        "responses": {
+          "200": {
+            "description": "Local feedback center summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/feedback/submit": {
+      "post": {
+        "tags": ["feedback"],
+        "summary": "Submit one local internal-testing feedback item and rebuild the preview snapshot.",
+        "operationId": "submitPreviewFeedback",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/FeedbackSnapshotOk"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/feedback/export": {
+      "get": {
+        "tags": ["feedback"],
+        "summary": "Export local internal-testing feedback as a standalone JSON text.",
+        "operationId": "exportPreviewFeedback",
+        "x-stateChange": "read",
+        "responses": {
+          "200": {
+            "description": "Standalone local feedback export text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackExportResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/entry": {
+      "post": {
+        "tags": ["entry"],
+        "summary": "Save or update a dated entry, clear that date draft, and recalculate derived state.",
+        "operationId": "savePreviewEntry",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/entry/delete": {
+      "post": {
+        "tags": ["entry"],
+        "summary": "Delete one local entry and recalculate derived state.",
+        "operationId": "deletePreviewEntry",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/draft": {
+      "post": {
+        "tags": ["draft"],
+        "summary": "Save a dated local draft without creating an official entry.",
+        "operationId": "savePreviewDraft",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/OkOnly"
+          }
+        }
+      }
+    },
+    "/api/draft-preview": {
+      "post": {
+        "tags": ["draft"],
+        "summary": "Build local validation and mood preview for draft text.",
+        "operationId": "previewDraftText",
+        "x-stateChange": "derive",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PreviewOk"
+          }
+        }
+      }
+    },
+    "/api/draft/delete": {
+      "post": {
+        "tags": ["draft"],
+        "summary": "Delete one dated local draft.",
+        "operationId": "deletePreviewDraft",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/history": {
+      "post": {
+        "tags": ["history"],
+        "summary": "Build a filtered history snapshot by month, view mode, query, and mood.",
+        "operationId": "getPreviewHistory",
+        "x-stateChange": "derive",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "description": "Filtered history snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/publish": {
+      "post": {
+        "tags": ["garden"],
+        "summary": "Publish the current plant as a local garden snapshot.",
+        "operationId": "publishPreviewBloom",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/unpublish": {
+      "post": {
+        "tags": ["garden"],
+        "summary": "Remove the user's own local garden snapshot.",
+        "operationId": "unpublishPreviewBloom",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "404": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/like": {
+      "post": {
+        "tags": ["garden"],
+        "summary": "Toggle a local like on a garden bloom.",
+        "operationId": "togglePreviewLike",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          }
+        }
+      }
+    },
+    "/api/comment": {
+      "post": {
+        "tags": ["garden"],
+        "summary": "Add a locally validated comment to a garden bloom.",
+        "operationId": "addPreviewComment",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/settings": {
+      "post": {
+        "tags": ["settings"],
+        "summary": "Patch local preview settings and rebuild the snapshot.",
+        "operationId": "updatePreviewSettings",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          }
+        }
+      }
+    },
+    "/api/backup/preview": {
+      "post": {
+        "tags": ["backup"],
+        "summary": "Preview whether backup text can be imported and what it contains.",
+        "operationId": "previewBackupImport",
+        "x-stateChange": "derive",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/PreviewOk"
+          }
+        }
+      }
+    },
+    "/api/backup/import": {
+      "post": {
+        "tags": ["backup"],
+        "summary": "Import valid backup text into the local preview store.",
+        "operationId": "importPreviewBackup",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorWithSnapshot"
+          }
+        }
+      }
+    },
+    "/api/feedback/clear": {
+      "post": {
+        "tags": ["feedback"],
+        "summary": "Clear local internal-testing feedback without touching entries, drafts, garden cache, or settings.",
+        "operationId": "clearPreviewFeedback",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/FeedbackSnapshotOk"
+          }
+        }
+      }
+    },
+    "/api/seed": {
+      "post": {
+        "tags": ["debug"],
+        "summary": "Seed local demo entries for quick preview.",
+        "operationId": "seedPreviewDemo",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          }
+        }
+      }
+    },
+    "/api/seed-wilted": {
+      "post": {
+        "tags": ["debug"],
+        "summary": "Reset to a wilted demo state for recovery testing.",
+        "operationId": "seedPreviewWiltedDemo",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          }
+        }
+      }
+    },
+    "/api/reset": {
+      "post": {
+        "tags": ["debug"],
+        "summary": "Clear entries, drafts, and garden cache in the local preview store.",
+        "operationId": "resetPreviewData",
+        "x-stateChange": "write",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/JsonPayload"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SnapshotOk"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "requestBodies": {
+      "JsonPayload": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GenericObject"
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "OkOnly": {
+        "description": "Operation completed without returning a full snapshot.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OkResponse"
+            }
+          }
+        }
+      },
+      "SnapshotOk": {
+        "description": "Operation completed and returned a rebuilt local preview snapshot.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SnapshotResponse"
+            }
+          }
+        }
+      },
+      "FeedbackSnapshotOk": {
+        "description": "Operation completed and returned local feedback plus a rebuilt preview snapshot.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/FeedbackSnapshotResponse"
+            }
+          }
+        }
+      },
+      "PreviewOk": {
+        "description": "Operation completed and returned a local preview object.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PreviewResponse"
+            }
+          }
+        }
+      },
+      "ErrorWithSnapshot": {
+        "description": "Local validation failed. Some errors include the latest snapshot for UI recovery.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "GenericObject": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "OkResponse": {
+        "type": "object",
+        "required": ["ok"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "HealthResponse": {
+        "type": "object",
+        "required": ["ok", "service", "version", "scope", "localOnly", "formalWechatReady", "counts", "boundary"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "service": {
+            "type": "string",
+            "example": "daily-bloom-browser-preview"
+          },
+          "version": {
+            "type": "string",
+            "example": "browser-preview-v1"
+          },
+          "scope": {
+            "type": "string",
+            "example": "browser-local-preview"
+          },
+          "localOnly": {
+            "type": "boolean",
+            "example": true
+          },
+          "formalWechatReady": {
+            "type": "boolean",
+            "example": false
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "boundary": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      },
+      "SnapshotResponse": {
+        "type": "object",
+        "required": ["ok", "snapshot"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "BackupResponse": {
+        "type": "object",
+        "required": ["ok", "backupText", "preview"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "backupText": {
+            "type": "string"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "PreviewResponse": {
+        "type": "object",
+        "required": ["ok", "preview"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "preview": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "HistoryResponse": {
+        "type": "object",
+        "required": ["ok", "history"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "history": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "FeedbackResponse": {
+        "type": "object",
+        "required": ["ok", "feedback"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "feedback": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "FeedbackExportResponse": {
+        "type": "object",
+        "required": ["ok", "feedbackText", "preview"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "feedbackText": {
+            "type": "string"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      },
+      "FeedbackSnapshotResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SnapshotResponse"
+          },
+          {
+            "$ref": "#/components/schemas/FeedbackResponse"
+          }
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["ok", "message"],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": false
+          },
+          "message": {
+            "type": "string"
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/GenericObject"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/GenericObject"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

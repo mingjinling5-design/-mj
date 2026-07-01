@@ -1,0 +1,209 @@
+<view class="page-shell garden">
+  <view class="garden-head">
+    <view>
+      <text class="eyebrow">Public Garden</text>
+      <view class="title">公开花园</view>
+    </view>
+    <button class="small-action" bindtap="seedDemo">换一批</button>
+  </view>
+
+  <view class="filter-row">
+    <button class="filter-button {{filterMode === 'all' ? 'active-filter' : ''}}" data-mode="all" bindtap="switchFilter">全部</button>
+    <button class="filter-button {{filterMode === 'mine' ? 'active-filter' : ''}}" data-mode="mine" bindtap="switchFilter">我的</button>
+    <button class="filter-button {{filterMode === 'reported' ? 'active-filter' : ''}}" data-mode="reported" bindtap="switchFilter">已标记</button>
+  </view>
+
+  <view class="garden-tools">
+    <view class="sort-row">
+      <button wx:for="{{sortGuide.options}}" wx:key="mode" class="sort-button {{sortMode === item.mode ? 'active-sort' : ''}}" data-mode="{{item.mode}}" bindtap="switchSort">{{item.label}}</button>
+    </view>
+    <view class="garden-summary">
+      <view>{{gardenSummary}}</view>
+      <view class="sort-note">{{sortGuide.note}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{moodFilters.length > 1}}" class="mood-filter-row">
+    <button wx:for="{{moodFilters}}" wx:key="label" class="mood-filter-button {{moodFilter === item.label ? 'active-mood-filter' : ''}}" data-mood="{{item.label}}" bindtap="switchMoodFilter">{{item.text}}</button>
+  </view>
+
+  <view class="garden-vibe garden-vibe-{{gardenVibe.tone}}">
+    <view class="garden-vibe-head">
+      <view>
+        <view class="garden-vibe-kicker">花园氛围</view>
+        <view class="garden-vibe-title">{{gardenVibe.title}}</view>
+      </view>
+      <view class="garden-vibe-action">{{gardenVibe.actionText}}</view>
+    </view>
+    <view class="garden-vibe-copy">{{gardenVibe.message}}</view>
+    <view class="garden-vibe-grid">
+      <view wx:for="{{gardenVibe.chips}}" wx:key="key" class="garden-vibe-chip vibe-chip-{{item.tone}}">
+        <text class="garden-vibe-label">{{item.label}}</text>
+        <text class="garden-vibe-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="garden-vibe-notes">
+      <view wx:for="{{gardenVibe.notes}}" wx:key="*this" class="garden-vibe-note">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="interaction-guide interaction-{{interactionGuide.tone}}">
+    <view class="interaction-head">
+      <view>
+        <view class="interaction-kicker">互动小纸条</view>
+        <view class="interaction-title">{{interactionGuide.title}}</view>
+      </view>
+      <view class="interaction-badge">低压力</view>
+    </view>
+    <view class="interaction-copy">{{interactionGuide.message}}</view>
+    <view class="interaction-prompts">
+      <view wx:for="{{interactionGuide.prompts}}" wx:key="*this" class="interaction-prompt">{{item}}</view>
+    </view>
+    <view class="interaction-grid">
+      <view wx:for="{{interactionGuide.chips}}" wx:key="key" class="interaction-chip interaction-chip-{{item.tone}}">
+        <text class="interaction-chip-label">{{item.label}}</text>
+        <text class="interaction-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="interaction-note">{{interactionGuide.note}}</view>
+  </view>
+
+  <view class="theme-garden theme-garden-{{themeGarden.tone}}">
+    <view class="theme-garden-head">
+      <view>
+        <view class="theme-garden-kicker">今日主题 · {{themeGarden.badge}}</view>
+        <view class="theme-garden-title">{{themeGarden.title}}</view>
+      </view>
+      <view class="theme-palette">
+        <view wx:for="{{themeGarden.palette}}" wx:key="*this" class="theme-dot" style="background:{{item}}"></view>
+      </view>
+    </view>
+    <view class="theme-garden-prompt">{{themeGarden.prompt}}</view>
+    <view class="theme-garden-copy">{{themeGarden.message}}</view>
+    <view class="theme-chip-grid">
+      <view wx:for="{{themeGarden.chips}}" wx:key="key" class="theme-chip theme-chip-{{item.tone}}">
+        <text class="theme-chip-label">{{item.label}}</text>
+        <text class="theme-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view wx:if="{{themeGarden.featuredBlooms.length}}" class="theme-feature-list">
+      <view wx:for="{{themeGarden.featuredBlooms}}" wx:key="key" class="theme-feature">
+        <text>{{item.owner}}</text>
+        <text>{{item.name}} · {{item.moodLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safety-card safety-{{safetySummary.tone}}">
+    <view class="safety-head">
+      <view>
+        <view class="safety-kicker">社区守护</view>
+        <view class="safety-title">{{safetySummary.title}}</view>
+      </view>
+      <view class="safety-badge">{{safetySummary.officialReady ? '已接官方' : '本地检查'}}</view>
+    </view>
+    <view class="safety-copy">{{safetySummary.message}}</view>
+    <view class="safety-chip-grid">
+      <view wx:for="{{safetySummary.chips}}" wx:key="key" class="safety-chip safety-chip-{{item.tone}}">
+        <text class="safety-chip-label">{{item.label}}</text>
+        <text class="safety-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="moderation-queue">
+      <view class="moderation-queue-head">
+        <view class="moderation-queue-title">{{moderationQueue.title}}</view>
+        <view class="moderation-queue-count">{{moderationQueue.total}}</view>
+      </view>
+      <view class="moderation-queue-copy">{{moderationQueue.message}}</view>
+      <view wx:if="{{moderationQueue.visibleItems.length}}" class="moderation-queue-list">
+        <view wx:for="{{moderationQueue.visibleItems}}" wx:key="key" class="moderation-queue-item moderation-{{item.status}}">
+          <view>
+            <view class="moderation-queue-meta">{{item.typeLabel}} · {{item.owner}}</view>
+            <view class="moderation-queue-text">{{item.text}}</view>
+          </view>
+          <view class="moderation-queue-label">{{item.label}}</view>
+        </view>
+      </view>
+      <view wx:if="{{moderationQueue.actionHint}}" class="moderation-queue-more">{{moderationQueue.actionHint}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!visibleBlooms.length}}" class="empty-garden">
+    <view class="empty-kicker">空花园提示</view>
+    <view class="section-title">{{gardenEmpty.title}}</view>
+    <view class="empty-copy">{{gardenEmpty.message}}</view>
+    <button class="empty-action" data-action="{{gardenEmpty.action}}" bindtap="handleEmptyAction">{{gardenEmpty.actionLabel}}</button>
+  </view>
+
+  <view wx:for="{{visibleBlooms}}" wx:key="id" class="bloom-card">
+    <view class="card-top">
+      <view>
+        <view class="owner">{{item.owner}}</view>
+        <view class="bloom-name">{{item.identity.name}}</view>
+        <view class="date">{{item.date}} · {{item.identity.code}}</view>
+      </view>
+      <view class="mood">{{item.identity.rarityLabel}}</view>
+    </view>
+
+    <plant-preview plant="{{item.plant}}" mode="mini" />
+
+    <view class="note">{{item.note}}</view>
+
+    <view class="review-strip review-{{item.status}}">
+      <text class="review-label">{{item.moderation.label}}</text>
+      <text class="review-message">{{item.moderation.message}}</text>
+    </view>
+
+    <view class="actions">
+      <button class="like-button {{item.likedByMe ? 'liked-button' : ''}}" data-id="{{item.id}}" bindtap="likeBloom">{{item.likedByMe ? '已赞' : '赞'}} {{item.likes}}</button>
+      <button class="comment-button" data-id="{{item.id}}" bindtap="focusComment">评论</button>
+      <button wx:if="{{item.id === 'mine'}}" class="withdraw-button" bindtap="unpublishMine">收回</button>
+      <button class="report-button" data-id="{{item.id}}" bindtap="reportBloom">{{item.status === 'reported' ? '已标记' : '举报'}}</button>
+    </view>
+
+    <view class="comments" wx:if="{{item.comments.length}}">
+      <view wx:for="{{item.comments}}" wx:for-item="comment" wx:key="id" class="comment">
+        <view class="comment-body">
+          <text>{{comment.text}}</text>
+          <text class="comment-status">{{comment.moderation.label}}</text>
+        </view>
+        <button wx:if="{{comment.isMine}}" class="comment-delete" data-bloom-id="{{item.id}}" data-comment-id="{{comment.id}}" bindtap="deleteComment">删除</button>
+        <button wx:else class="comment-report" data-bloom-id="{{item.id}}" data-comment-id="{{comment.id}}" bindtap="reportComment">{{comment.status === 'reported' ? '已标记' : '标记'}}</button>
+      </view>
+    </view>
+
+    <view wx:if="{{activeCommentId === item.id}}" class="comment-box">
+      <view class="comment-prompts">
+        <button wx:for="{{commentPrompts}}" wx:key="*this" class="comment-prompt" data-prompt="{{item}}" bindtap="applyCommentPrompt">{{item}}</button>
+      </view>
+      <view class="comment-compose">
+        <input class="comment-input" value="{{commentDraft}}" bindinput="onCommentInput" placeholder="写一句轻轻的话" />
+        <button class="send-button" data-id="{{item.id}}" bindtap="sendComment" disabled="{{!commentPreview.canSend}}">发送</button>
+      </view>
+      <view class="comment-preview comment-preview-{{commentPreview.tone}}">
+        <view>
+          <view class="comment-preview-title">{{commentPreview.title}}</view>
+          <view class="comment-preview-copy">{{commentPreview.message}}</view>
+        </view>
+        <view class="comment-preview-count">{{commentPreview.lengthText}}</view>
+      </view>
+      <view class="comment-care comment-care-{{commentCare.tone}}">
+        <view class="comment-care-head">
+          <view>
+            <view class="comment-care-kicker">评论照看</view>
+            <view class="comment-care-title">{{commentCare.title}}</view>
+          </view>
+          <view class="comment-care-badge">{{commentCare.badge}}</view>
+        </view>
+        <view class="comment-care-copy">{{commentCare.message}}</view>
+        <view class="comment-care-chips">
+          <view wx:for="{{commentCare.chips}}" wx:key="key" class="comment-care-chip care-chip-{{item.tone}}">
+            <text class="comment-care-label">{{item.label}}</text>
+            <text class="comment-care-value">{{item.value}}</text>
+          </view>
+        </view>
+        <view class="comment-care-note">{{commentCare.note}}</view>
+      </view>
+    </view>
+  </view>
+</view>

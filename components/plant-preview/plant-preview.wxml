@@ -1,0 +1,28 @@
+<view class="plant-preview {{mode}} {{plant.state.isEmpty ? 'is-empty' : ''}} {{plant.state.isWilted ? 'is-wilted' : ''}} {{isAwake ? 'is-awake' : ''}}" bindtap="handlePlantTap" aria-label="轻触小花预览">
+  <view wx:if="{{mode === 'large'}}" class="light-panel"></view>
+  <view wx:if="{{interactionText}}" class="plant-touch-bubble">{{interactionText}}</view>
+  <view class="plant-shape" aria-label="由记录生成的植物">
+    <block wx:if="{{plant.stage > 0}}">
+      <view wx:for="{{plant.stems}}" wx:key="key" class="stem" style="{{item.style}}">
+        <view wx:for="{{item.leaves}}" wx:for-item="leaf" wx:key="key" class="{{leaf.className}}" style="{{leaf.style}}"></view>
+        <view wx:for="{{item.flowers}}" wx:for-item="flower" wx:key="key" class="{{flower.className}}" style="{{flower.style}}">
+          <view class="flower-calyx" style="{{flower.calyxStyle}}"></view>
+          <view wx:for="{{flower.petals}}" wx:for-item="petal" wx:key="key" class="{{petal.className}}" style="{{petal.style}}"></view>
+          <view class="flower-center" style="{{flower.centerStyle}}"></view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-sprout">
+      <view class="seed-dot"></view>
+      <text class="empty-sprout-label">等第一句话</text>
+    </view>
+  </view>
+  <view class="pot" style="background-color:{{plant.potTone}}">
+    <view class="soil" style="background-color:{{plant.soilTone}}"></view>
+  </view>
+  <view wx:if="{{decoration.visibleItems.length}}" class="decor-layer">
+    <view wx:for="{{decoration.visibleItems}}" wx:key="key" class="pot-decor pot-decor-{{item.key}} decor-tone-{{item.tone}}">
+      <text>{{item.glyph}}</text>
+    </view>
+  </view>
+</view>

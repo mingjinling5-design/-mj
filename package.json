@@ -1,0 +1,29 @@
+{
+  "name": "daily-bloom-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/smoke.js && node tests/preview-smoke.js && node tests/static-smoke.js && node tests/interaction-smoke.js && node tests/api-doc-smoke.js && node tests/openapi-smoke.js && node tests/api-contract-smoke.js && node tests/api-client-smoke.js && node tests/api-types-smoke.js && node tests/data-map-smoke.js && node tests/internal-guide-smoke.js && node tests/status-smoke.js && node tests/plant-perf.js",
+    "test:core": "node tests/smoke.js",
+    "test:preview": "node tests/preview-smoke.js",
+    "test:static": "node tests/static-smoke.js",
+    "test:interaction": "node tests/interaction-smoke.js",
+    "test:api": "node tests/api-doc-smoke.js && node tests/openapi-smoke.js && node tests/api-contract-smoke.js && node tests/api-client-smoke.js && node tests/api-types-smoke.js",
+    "test:api-doc": "node tests/api-doc-smoke.js",
+    "test:openapi": "node tests/openapi-smoke.js",
+    "test:api-contract": "node tests/api-contract-smoke.js",
+    "test:api-client": "node tests/api-client-smoke.js",
+    "test:api-types": "node tests/api-types-smoke.js",
+    "test:data-map": "node tests/data-map-smoke.js",
+    "test:internal-guide": "node tests/internal-guide-smoke.js",
+    "test:status": "node tests/status-smoke.js",
+    "test:perf": "node tests/plant-perf.js",
+    "test:ui": "node tests/preview-ui-smoke.js",
+    "verify": "node tests/verify.js",
+    "verify:wechat": "node tests/wechat-preflight.js",
+    "check:delivery": "node tests/delivery-check.js",
+    "status": "node tests/status.js",
+    "preview": "node preview/server.js",
+    "start": "node preview/server.js"
+  }
+}

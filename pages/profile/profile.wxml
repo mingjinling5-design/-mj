@@ -1,0 +1,475 @@
+<view class="page-shell profile-page">
+  <view class="profile-head">
+    <view>
+      <text class="eyebrow">My Bloom</text>
+      <view class="title">我的小花</view>
+    </view>
+    <view class="health {{stats.plant.state.isWilted ? 'health-wilted' : ''}}">{{stats.plant.state.label}}</view>
+  </view>
+
+  <view class="summary-panel">
+    <view class="summary-main">
+      <view class="summary-number">{{stats.totalDays}}</view>
+      <view class="summary-label">记录天数</view>
+    </view>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <view class="item-number">{{stats.totalEntries}}</view>
+        <view class="item-label">小事</view>
+      </view>
+      <view class="summary-item">
+        <view class="item-number">{{stats.streak}}</view>
+        <view class="item-label">连续</view>
+      </view>
+      <view class="summary-item">
+        <view class="item-number">{{publicCount}}</view>
+        <view class="item-label">公开</view>
+      </view>
+      <view class="summary-item mood-summary">
+        <view class="item-number item-text">{{stats.topMoodLabel}}</view>
+        <view class="item-label">常见心情</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-guide guide-{{profileGuide.tone}}">
+    <view class="profile-guide-head">
+      <view>
+        <view class="guide-kicker">今日小路标</view>
+        <view class="guide-title">{{profileGuide.title}}</view>
+      </view>
+      <view class="guide-badge">{{profileGuide.badge}}</view>
+    </view>
+    <view class="guide-copy">{{profileGuide.message}}</view>
+    <view class="guide-chip-row">
+      <view wx:for="{{profileGuide.chips}}" wx:key="key" class="guide-chip guide-chip-{{item.tone}}">
+        <text class="guide-chip-label">{{item.label}}</text>
+        <text class="guide-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="guide-actions">
+      <button
+        class="guide-primary"
+        data-action="{{profileGuide.primaryAction.action}}"
+        data-date="{{profileGuide.primaryAction.date}}"
+        bindtap="handleProfileGuideAction"
+      >{{profileGuide.primaryAction.label}}</button>
+      <button
+        class="guide-secondary"
+        data-action="{{profileGuide.secondaryAction.action}}"
+        data-date="{{profileGuide.secondaryAction.date}}"
+        bindtap="handleProfileGuideAction"
+      >{{profileGuide.secondaryAction.label}}</button>
+    </view>
+    <view class="guide-note">{{profileGuide.note}}</view>
+  </view>
+
+  <view class="privacy-nest privacy-nest-{{privacyNest.tone}}">
+    <view class="privacy-nest-head">
+      <view>
+        <view class="privacy-nest-kicker">安心小窝</view>
+        <view class="privacy-nest-title">{{privacyNest.title}}</view>
+      </view>
+      <view class="privacy-nest-badge">{{privacyNest.state === 'public' ? '公开' : privacyNest.state === 'attention' ? '检查' : privacyNest.state === 'empty' ? '空盆' : '本机'}}</view>
+    </view>
+    <view class="privacy-nest-copy">{{privacyNest.message}}</view>
+    <view class="privacy-nest-grid">
+      <view wx:for="{{privacyNest.chips}}" wx:key="key" class="privacy-nest-chip privacy-nest-chip-{{item.tone}}">
+        <text class="privacy-nest-label">{{item.label}}</text>
+        <text class="privacy-nest-value">{{item.value}}</text>
+      </view>
+    </view>
+    <button
+      class="privacy-nest-action {{privacyNest.primaryAction.action === 'goHome' ? 'privacy-nest-action-primary' : ''}}"
+      data-action="{{privacyNest.primaryAction.action}}"
+      bindtap="handlePrivacyNestAction"
+    >{{privacyNest.primaryAction.label}}</button>
+    <view class="privacy-nest-note">{{privacyNest.note}}</view>
+  </view>
+
+  <view class="identity-card">
+    <view class="identity-head">
+      <view>
+        <view class="section-title">小花档案</view>
+        <view class="identity-name">{{plantIdentity.name}}</view>
+      </view>
+      <view class="identity-rarity">{{plantIdentity.rarityLabel}}</view>
+    </view>
+    <plant-preview plant="{{stats.plant}}" decoration="{{potDecoration}}" mode="mini" />
+    <view class="identity-copy">{{plantIdentity.discoveryText}}</view>
+    <view class="identity-grid">
+      <view class="identity-item">
+        <text class="identity-label">编号</text>
+        <text class="identity-value">{{plantIdentity.code}}</text>
+      </view>
+      <view class="identity-item">
+        <text class="identity-label">性格</text>
+        <text class="identity-value">{{plantIdentity.personality}}</text>
+      </view>
+      <view class="identity-item">
+        <text class="identity-label">阶段</text>
+        <text class="identity-value">{{stats.plant.stage}}/5</text>
+      </view>
+      <view class="identity-item">
+        <text class="identity-label">状态</text>
+        <text class="identity-value">{{stats.plant.state.label}}</text>
+      </view>
+    </view>
+    <button class="ghost-button compact-button" bindtap="goPlantDetail">查看完整基因</button>
+  </view>
+
+  <view class="album-card">
+    <view class="album-head">
+      <view>
+        <view class="section-title">小花图鉴</view>
+        <view class="album-copy">{{plantAlbum.summaryText}}</view>
+      </view>
+      <view class="album-count">{{plantAlbum.completionText}}</view>
+    </view>
+    <view wx:if="{{plantAlbum.featuredItem}}" class="album-feature tone-{{plantAlbum.featuredItem.tone}}">
+      <view class="album-feature-code">{{plantAlbum.featuredItem.code}}</view>
+      <view>
+        <view class="album-feature-title">{{plantAlbum.featuredItem.title}}</view>
+        <view class="album-feature-desc">{{plantAlbum.featuredItem.description}}</view>
+      </view>
+    </view>
+    <view wx:if="{{plantAlbum.nextItem}}" class="album-next">
+      <view class="next-meta">
+        <text class="next-label">下一页</text>
+        <text class="next-title">{{plantAlbum.nextItem.title}}</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{plantAlbum.nextItem.percent}}%;"></view>
+      </view>
+      <view class="next-progress">{{plantAlbum.nextItem.progressText}}</view>
+    </view>
+    <view class="album-grid">
+      <view wx:for="{{plantAlbum.items}}" wx:key="key" class="album-item {{item.done ? 'album-unlocked' : 'album-locked'}} tone-{{item.tone}}">
+        <view class="album-mark">{{item.code}}</view>
+        <view class="album-title">{{item.title}}</view>
+        <view class="album-progress">{{item.progressText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="insight-card">
+    <view class="section-title">今日状态</view>
+    <view class="insight-text">{{insight}}</view>
+    <view wx:if="{{moodTags.length}}" class="mood-tags">
+      <view wx:for="{{moodTags}}" wx:key="label" class="mood-tag">{{item.label}} {{item.count}}</view>
+    </view>
+  </view>
+
+  <view class="draft-card">
+    <view class="draft-head">
+      <view>
+        <view class="section-title">{{draftBasket.title}}</view>
+        <view class="draft-copy">{{draftBasket.message}}</view>
+      </view>
+      <view class="draft-count">{{draftBasket.total}}</view>
+    </view>
+    <view wx:if="{{draftBasket.visibleItems.length}}" class="draft-list">
+      <view wx:for="{{draftBasket.visibleItems}}" wx:key="key" class="draft-item">
+        <view class="draft-main">
+          <view class="draft-date">{{item.date}} · {{item.lengthText}}</view>
+          <view class="draft-preview-text">{{item.preview}}</view>
+          <view class="draft-updated">{{item.updatedLabel}}</view>
+        </view>
+        <view class="draft-actions">
+          <button class="draft-continue" data-date="{{item.date}}" bindtap="continueDraft">继续写</button>
+          <button class="draft-delete" data-date="{{item.date}}" bindtap="deleteDraft">删除</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="draft-empty">写到一半的内容会自动留在本机，不会进入公开花园。</view>
+    <view wx:if="{{draftBasket.hiddenCount}}" class="draft-more">还有 {{draftBasket.hiddenCount}} 份草稿没有展示</view>
+  </view>
+
+  <view class="weekly-card">
+    <view class="weekly-head">
+      <view>
+        <view class="section-title">本周花束</view>
+        <view class="weekly-range">{{weeklyReview.rangeText}}</view>
+      </view>
+      <view class="weekly-count">{{weeklyReview.completionText}}</view>
+    </view>
+    <view class="weekly-message">{{weeklyReview.message}}</view>
+    <view wx:if="{{weeklyReview.hasEntries}}" class="weekly-metrics">
+      <view class="weekly-metric">
+        <view class="weekly-metric-value">{{weeklyReview.totalEntries}}</view>
+        <view class="weekly-metric-label">小事</view>
+      </view>
+      <view class="weekly-metric">
+        <view class="weekly-metric-value">{{weeklyReview.topMoodLabel}}</view>
+        <view class="weekly-metric-label">主色</view>
+      </view>
+    </view>
+    <view wx:if="{{weeklyReview.petals.length}}" class="petal-row">
+      <view wx:for="{{weeklyReview.petals}}" wx:key="label" class="petal-chip">
+        <view class="petal-dot" style="background:{{item.color}}"></view>
+        <text>{{item.text}}</text>
+      </view>
+    </view>
+    <view wx:if="{{weeklyReview.highlights.length}}" class="weekly-highlights">
+      <view wx:for="{{weeklyReview.highlights}}" wx:key="date" class="weekly-highlight">
+        <text class="weekly-highlight-date">{{item.date}} · {{item.moodLabel}}</text>
+        <text class="weekly-highlight-text">{{item.text}}</text>
+      </view>
+    </view>
+    <button wx:if="{{!weeklyReview.hasEntries}}" class="ghost-button compact-button" bindtap="goHome">写本周第一件小事</button>
+  </view>
+
+  <view class="milestone-card">
+    <view class="milestone-head">
+      <view>
+        <view class="section-title">成长徽章</view>
+        <view class="milestone-copy">{{milestones.encouragement}}</view>
+      </view>
+      <view class="milestone-count">{{milestones.completionText}}</view>
+    </view>
+    <view wx:if="{{milestones.nextMilestone}}" class="next-milestone">
+      <view class="next-meta">
+        <text class="next-label">下一枚</text>
+        <text class="next-title">{{milestones.nextMilestone.title}}</text>
+      </view>
+      <view class="progress-track">
+        <view class="progress-fill" style="width: {{milestones.nextMilestone.percent}}%;"></view>
+      </view>
+      <view class="next-progress">{{milestones.nextMilestone.progressText}}</view>
+    </view>
+    <view class="milestone-grid">
+      <view wx:for="{{milestones.items}}" wx:key="key" class="milestone-item {{item.done ? 'milestone-unlocked' : 'milestone-locked'}} tone-{{item.tone}}">
+        <view class="milestone-mark">{{item.code}}</view>
+        <view class="milestone-info">
+          <view class="milestone-title">{{item.title}}</view>
+          <view class="milestone-desc">{{item.description}}</view>
+          <view class="milestone-progress">{{item.progressText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-list">
+    <button class="action-button" bindtap="goHome">写今天的小事</button>
+    <button class="ghost-button" bindtap="goPlantDetail">查看小花基因</button>
+    <button class="ghost-button" bindtap="goHistory">查看记录土壤</button>
+    <button class="ghost-button" bindtap="goGarden">去公开花园</button>
+    <button class="ghost-button" bindtap="generateShareText">生成分享文案</button>
+    <button class="ghost-button" bindtap="toggleBackupPanel">备份和恢复</button>
+    <button class="danger-button" bindtap="confirmClearLocalData">清空本机数据</button>
+  </view>
+
+  <view wx:if="{{shareText}}" class="share-card">
+    <view class="section-title">分享预览</view>
+    <view wx:if="{{sharePosterCard}}" class="mini-poster" style="background:{{sharePosterCard.palette.surface}}">
+      <view class="mini-poster-head">
+        <view>
+          <view class="mini-poster-kicker">{{sharePosterCard.footer}}</view>
+          <view class="mini-poster-title">{{sharePosterCard.title}}</view>
+        </view>
+        <view class="mini-poster-dot" style="background:{{sharePosterCard.palette.bloom}}"></view>
+      </view>
+      <view class="mini-poster-copy">{{sharePosterCard.subtitle}}</view>
+      <view class="mini-poster-metrics">
+        <view wx:for="{{sharePosterCard.metrics}}" wx:key="label" class="mini-poster-metric">
+          <text>{{item.label}}</text>
+          <text>{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{shareCard}}" class="share-title">{{shareCard.title}}</view>
+    <view class="share-text">{{shareText}}</view>
+    <view wx:if="{{shareCard}}" class="share-tags">
+      <view wx:for="{{shareCard.tags}}" wx:key="*this" class="share-tag">{{item}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showBackupPanel}}" class="backup-card">
+    <view class="section-title">本机备份</view>
+    <view class="backup-copy">导出后会生成一段 JSON 文本，包含记录、草稿、花园缓存和设置。内测阶段可以把它留作备份，恢复时粘贴回来。</view>
+    <button class="ghost-button compact-button" bindtap="exportBackup">生成备份文本</button>
+    <textarea wx:if="{{backupText}}" class="backup-textarea" value="{{backupText}}" maxlength="-1" />
+    <view class="setting-name import-title">恢复备份</view>
+    <textarea class="backup-textarea" value="{{importText}}" bindinput="onImportInput" maxlength="-1" placeholder="把备份 JSON 粘贴到这里" />
+    <view wx:if="{{importPreview && importPreview.ok}}" class="backup-preview">
+      <view class="backup-preview-title">恢复前预览</view>
+      <view class="backup-preview-copy">{{importPreview.summaryText}}</view>
+      <view wx:if="{{importPreview.exportedAt}}" class="backup-preview-time">{{importPreview.exportedAt}}</view>
+      <view class="backup-preview-grid">
+        <view wx:for="{{importPreview.chips}}" wx:key="key" class="backup-preview-chip">
+          <text class="backup-preview-label">{{item.label}}</text>
+          <text class="backup-preview-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="backup-preview-warning">{{importPreview.message}}</view>
+    </view>
+    <view wx:if="{{backupError}}" class="backup-error">{{backupError}}</view>
+    <button class="action-button compact-button" bindtap="importBackup" disabled="{{!importReady}}">恢复到本机</button>
+  </view>
+
+  <view class="data-card">
+    <view class="data-head">
+      <view>
+        <view class="section-title">数据与隐私</view>
+        <view class="data-summary">{{dataStatus.summaryText}}</view>
+      </view>
+      <view class="data-mode data-{{dataStatus.modeTone}}">{{dataStatus.modeLabel}}</view>
+    </view>
+    <view class="data-mode-copy">{{dataStatus.modeText}}</view>
+    <view class="data-chip-grid">
+      <view wx:for="{{dataStatus.chips}}" wx:key="key" class="data-chip data-chip-{{item.tone}}">
+        <text class="data-chip-label">{{item.label}}</text>
+        <text class="data-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="data-notes">
+      <view wx:for="{{dataStatus.notes}}" wx:key="*this" class="data-note">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="public-snapshot-card public-snapshot-{{publicStatus.tone}}">
+    <view class="public-snapshot-head">
+      <view>
+        <view class="section-title">公开快照</view>
+        <view class="public-snapshot-title">{{publicStatus.title}}</view>
+      </view>
+      <view class="public-snapshot-badge">{{publicStatus.badge}}</view>
+    </view>
+    <view class="public-snapshot-copy">{{publicStatus.message}}</view>
+    <view class="public-snapshot-grid">
+      <view wx:for="{{publicStatus.chips}}" wx:key="key" class="public-snapshot-chip public-snapshot-chip-{{item.tone}}">
+        <text class="public-snapshot-label">{{item.label}}</text>
+        <text class="public-snapshot-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="public-snapshot-note">{{publicStatus.note}}</view>
+    <button
+      wx:if="{{publicStatus.state === 'synced' || publicStatus.state === 'reported' || publicStatus.state === 'rejected'}}"
+      class="ghost-button compact-button"
+      bindtap="goGarden"
+    >{{publicStatus.actionHint}}</button>
+    <button
+      wx:elif="{{publicStatus.state !== 'empty'}}"
+      class="ghost-button compact-button"
+      bindtap="goHome"
+    >{{publicStatus.actionHint}}</button>
+    <button
+      wx:if="{{publicStatus.state === 'synced' || publicStatus.state === 'outdated' || publicStatus.state === 'reported' || publicStatus.state === 'rejected'}}"
+      class="public-snapshot-withdraw"
+      bindtap="confirmUnpublishPublicSnapshot"
+    >收回公开快照</button>
+  </view>
+
+  <view class="cloud-card cloud-{{cloudReadiness.tone}}">
+    <view class="cloud-head">
+      <view>
+        <view class="section-title">云端预检</view>
+        <view class="cloud-title">{{cloudReadiness.title}}</view>
+      </view>
+      <view class="cloud-badge">{{cloudReadiness.ready ? 'Ready' : 'Local'}}</view>
+    </view>
+    <view class="cloud-copy">{{cloudReadiness.message}}</view>
+    <view class="cloud-chip-grid">
+      <view wx:for="{{cloudReadiness.chips}}" wx:key="key" class="cloud-chip">
+        <text class="cloud-chip-label">{{item.label}}</text>
+        <text class="cloud-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="cloud-steps">
+      <view wx:for="{{cloudReadiness.steps}}" wx:key="key" class="cloud-step {{item.done ? 'cloud-step-done' : ''}}">
+        <view class="cloud-step-dot"></view>
+        <view>
+          <view class="cloud-step-label">{{item.label}}</view>
+          <view class="cloud-step-status">{{item.status}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-card">
+    <view class="section-title">小花设置</view>
+    <view class="setting-field">
+      <view>
+        <view class="setting-name">花园展示名</view>
+        <view class="setting-copy">只用于本地公开花园卡片，正式登录昵称接入前先由你自己决定。</view>
+      </view>
+      <input
+        class="setting-input"
+        value="{{settings.displayName}}"
+        maxlength="12"
+        bindinput="onDisplayNameInput"
+        placeholder="我"
+      />
+    </view>
+    <view class="setting-row">
+      <view>
+        <view class="setting-name">默认公开展示</view>
+        <view class="setting-copy">开启后，点击公开展示时不再二次确认。</view>
+      </view>
+      <switch checked="{{isPublicDefault}}" color="#2f6b4f" bindchange="togglePrivacy" />
+    </view>
+    <view class="setting-row">
+      <view>
+        <view class="setting-name">温柔枯萎提醒</view>
+        <view class="setting-copy">枯萎只作为提醒，不做惩罚感表达。</view>
+      </view>
+      <switch checked="{{settings.gentleWilt}}" color="#2f6b4f" bindchange="toggleGentleWilt" />
+    </view>
+    <view class="setting-row">
+      <view>
+        <view class="setting-name">小花回信</view>
+        <view class="setting-copy">开启后首页会展示本地规则生成的轻量陪伴反馈；未来 AI 回应也会尊重这个开关。</view>
+      </view>
+      <switch checked="{{settings.plantReplyEnabled}}" color="#2f6b4f" bindchange="togglePlantReply" />
+    </view>
+    <view class="setting-row">
+      <view>
+        <view class="setting-name">每日提醒</view>
+        <view class="setting-copy">正式版会接微信订阅消息，当前先保存偏好。</view>
+      </view>
+      <switch checked="{{settings.reminderEnabled}}" color="#2f6b4f" bindchange="toggleReminder" />
+    </view>
+    <picker mode="time" value="{{settings.reminderTime}}" bindchange="onReminderTimeChange">
+      <view class="time-row">
+        <text>提醒时间</text>
+        <text>{{settings.reminderTime}}</text>
+      </view>
+    </picker>
+    <view class="reminder-preview reminder-{{reminderPreview.tone}}">
+      <view class="reminder-preview-head">
+        <view class="reminder-preview-title">{{reminderPreview.title}}</view>
+        <view class="reminder-preview-badge">{{reminderPreview.badge}}</view>
+      </view>
+      <view class="reminder-preview-copy">{{reminderPreview.message}}</view>
+      <view class="reminder-preview-time">{{reminderPreview.nextDateLabel}} {{reminderPreview.nextTime}}</view>
+    </view>
+    <view class="reminder-auth auth-{{reminderAuth.tone}}">
+      <view class="reminder-auth-head">
+        <view>
+          <view class="reminder-auth-kicker">订阅授权预检</view>
+          <view class="reminder-auth-title">{{reminderAuth.title}}</view>
+        </view>
+        <view class="reminder-auth-badge">{{reminderAuth.canRequest ? 'Can Request' : 'Local'}}</view>
+      </view>
+      <view class="reminder-auth-copy">{{reminderAuth.message}}</view>
+      <view class="reminder-auth-grid">
+        <view wx:for="{{reminderAuth.chips}}" wx:key="key" class="reminder-auth-chip auth-chip-{{item.tone}}">
+          <text class="reminder-auth-label">{{item.label}}</text>
+          <text class="reminder-auth-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="reminder-auth-steps">
+        <view wx:for="{{reminderAuth.steps}}" wx:key="key" class="reminder-auth-step {{item.done ? 'reminder-auth-step-done' : ''}}">
+          <view class="reminder-auth-dot"></view>
+          <view class="reminder-auth-step-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="rule-card">
+    <view class="section-title">项目约定</view>
+    <view class="rule-line">记录默认留在本机，公开展示需要主动点击。</view>
+    <view class="rule-line">正式版接云端前，会先确认登录、隐私和内容审核。</view>
+  </view>
+</view>

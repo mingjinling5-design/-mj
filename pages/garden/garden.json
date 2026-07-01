@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "公开花园",
+  "usingComponents": {
+    "plant-preview": "/components/plant-preview/plant-preview"
+  }
+}

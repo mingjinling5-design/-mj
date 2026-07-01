@@ -1,0 +1,268 @@
+<view class="page-shell history-page">
+  <view class="history-head">
+    <view>
+      <text class="eyebrow">Memory Soil</text>
+      <view class="title">记录土壤</view>
+    </view>
+    <view class="count-pill">{{entries.length}} 条</view>
+  </view>
+
+  <view class="calendar-card">
+    <view class="calendar-top">
+      <view class="section-title">{{calendar.month}} 小花日历</view>
+      <view class="calendar-count">{{calendar.entryDays}} 天有记录</view>
+    </view>
+    <view class="month-actions">
+      <button class="month-button" data-offset="-1" bindtap="changeMonth">上月</button>
+      <button class="month-button current-month" bindtap="jumpCurrentMonth">本月</button>
+      <button class="month-button" data-offset="1" bindtap="changeMonth">下月</button>
+    </view>
+    <view class="weekday-row">
+      <view wx:for="{{weekdays}}" wx:key="*this" class="weekday">{{item}}</view>
+    </view>
+    <view class="calendar-grid">
+      <view
+        wx:for="{{calendar.cells}}"
+        wx:key="key"
+        class="calendar-cell {{item.hasEntry ? 'has-entry' : ''}} {{item.isToday ? 'is-today' : ''}}"
+        data-date="{{item.date}}"
+        data-has-entry="{{item.hasEntry}}"
+        bindtap="tapCalendarDay"
+      >
+        <view class="day-number">{{item.day}}</view>
+        <view wx:if="{{item.moodLabel}}" class="day-mood">{{item.moodLabel}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="rhythm-card">
+    <view class="rhythm-head">
+      <view>
+        <view class="section-title">本月记录节奏</view>
+        <view class="rhythm-copy">{{monthlyRhythm.message}}</view>
+      </view>
+      <view class="rhythm-count">{{monthlyRhythm.completionText}}</view>
+    </view>
+    <view class="rhythm-progress">
+      <view class="rhythm-progress-fill" style="width: {{monthlyRhythm.completionPercent}}%;"></view>
+    </view>
+    <view class="rhythm-metrics">
+      <view class="rhythm-metric">
+        <view class="rhythm-metric-value">{{monthlyRhythm.longestRunText}}</view>
+        <view class="rhythm-metric-label">最长连续</view>
+      </view>
+      <view class="rhythm-metric">
+        <view class="rhythm-metric-value">{{monthlyRhythm.featuredRunText}}</view>
+        <view class="rhythm-metric-label">最亮片段</view>
+      </view>
+      <view class="rhythm-metric">
+        <view class="rhythm-metric-value">{{monthlyRhythm.quietDays}}</view>
+        <view class="rhythm-metric-label">安静天数</view>
+      </view>
+    </view>
+    <view class="rhythm-days" aria-label="本月记录节奏点">
+      <view
+        wx:for="{{monthlyRhythm.days}}"
+        wx:key="key"
+        class="rhythm-day {{item.hasEntry ? 'rhythm-day-on' : ''}} {{item.isToday ? 'rhythm-day-today' : ''}}"
+      >
+        {{item.day}}
+      </view>
+    </view>
+  </view>
+
+  <view class="month-review-card">
+    <view class="month-review-head">
+      <view>
+        <view class="section-title">本月土壤小结</view>
+        <view class="month-review-range">{{monthlyReview.monthLabel}}</view>
+      </view>
+      <view class="month-review-count">{{monthlyReview.completionText}}</view>
+    </view>
+    <view class="month-review-message">{{monthlyReview.message}}</view>
+    <view class="month-progress">
+      <view class="month-progress-fill" style="width: {{monthlyReview.completionPercent}}%;"></view>
+    </view>
+    <view class="month-metrics">
+      <view class="month-metric">
+        <view class="month-metric-value">{{monthlyReview.totalEntries}}</view>
+        <view class="month-metric-label">小事</view>
+      </view>
+      <view class="month-metric">
+        <view class="month-metric-value">{{monthlyReview.topMoodLabel}}</view>
+        <view class="month-metric-label">主色</view>
+      </view>
+      <view class="month-metric">
+        <view class="month-metric-value">{{monthlyReview.completedDays}}</view>
+        <view class="month-metric-label">亮起天数</view>
+      </view>
+    </view>
+    <view wx:if="{{monthlyReview.moodBars.length}}" class="mood-bars">
+      <view wx:for="{{monthlyReview.moodBars}}" wx:key="label" class="mood-bar-row">
+        <view class="mood-bar-label">{{item.text}}</view>
+        <view class="mood-bar-track">
+          <view class="mood-bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{monthlyReview.highlights.length}}" class="month-highlights">
+      <view wx:for="{{monthlyReview.highlights}}" wx:key="date" class="month-highlight">
+        <text class="month-highlight-date">{{item.date}} · {{item.moodLabel}}</text>
+        <text class="month-highlight-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="memory-card memory-{{memoryCapsule.tone}}">
+    <view class="memory-head">
+      <view>
+        <view class="section-title">{{memoryCapsule.title}}</view>
+        <view class="memory-month">{{memoryCapsule.monthLabel}}</view>
+      </view>
+      <view class="memory-count">{{memoryCapsule.completedDays}} 天</view>
+    </view>
+    <view class="memory-message">{{memoryCapsule.message}}</view>
+    <view wx:if="{{memoryCapsule.featuredEntry}}" class="memory-feature">
+      <view class="memory-feature-date">{{memoryCapsule.featuredEntry.date}} · {{memoryCapsule.featuredEntry.moodLabel}}</view>
+      <view class="memory-feature-text">{{memoryCapsule.featuredEntry.text}}</view>
+    </view>
+    <view wx:if="{{memoryCapsule.keywordTags.length}}" class="memory-tags">
+      <view wx:for="{{memoryCapsule.keywordTags}}" wx:key="*this" class="memory-tag">{{item}}</view>
+    </view>
+    <view class="memory-grid">
+      <view wx:for="{{memoryCapsule.chips}}" wx:key="key" class="memory-chip">
+        <text class="memory-chip-label">{{item.label}}</text>
+        <text class="memory-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="memory-note">{{memoryCapsule.note}}</view>
+  </view>
+
+  <view class="monthly-letter-card monthly-letter-{{monthlyLetter.tone}}">
+    <view class="monthly-letter-head">
+      <view>
+        <view class="section-title">{{monthlyLetter.title}}</view>
+        <view class="monthly-letter-kicker">{{monthlyLetter.state === 'ready' ? '本月小札' : '轻轻开始'}}</view>
+      </view>
+      <view class="monthly-letter-badge">{{monthlyLetter.state === 'ready' ? '已写' : '空白'}}</view>
+    </view>
+    <view class="monthly-letter-message">{{monthlyLetter.message}}</view>
+    <view class="monthly-letter-starter">
+      <text class="monthly-letter-starter-label">可借开头</text>
+      <text class="monthly-letter-starter-text">{{monthlyLetter.starterText}}</text>
+      <button class="monthly-letter-starter-action" bindtap="borrowMonthlyLetterStarter">
+        {{monthlyLetter.starterActionLabel}}
+      </button>
+    </view>
+    <view class="monthly-letter-chips">
+      <view wx:for="{{monthlyLetter.chips}}" wx:key="key" class="monthly-letter-chip monthly-letter-chip-{{item.tone}}">
+        <text class="monthly-letter-chip-label">{{item.label}}</text>
+        <text class="monthly-letter-chip-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="monthly-letter-note">{{monthlyLetter.note}}</view>
+    <button
+      class="monthly-letter-action {{monthlyLetter.action === 'goHome' ? 'monthly-letter-action-primary' : ''}}"
+      data-action="{{monthlyLetter.action}}"
+      bindtap="handleMonthlyLetterAction"
+    >
+      {{monthlyLetter.actionLabel}}
+    </button>
+  </view>
+
+  <view wx:if="{{entries.length}}" class="public-trace-card public-trace-{{publicTrace.tone}}">
+    <view class="public-trace-head">
+      <view>
+        <view class="section-title">公开线索</view>
+        <view class="public-trace-title">{{publicTrace.title}}</view>
+      </view>
+      <view class="public-trace-badge">{{publicTrace.state === 'matched' ? '1 条' : '本机'}}</view>
+    </view>
+    <view class="public-trace-copy">{{publicTrace.message}}</view>
+    <view class="public-trace-grid">
+      <view wx:for="{{publicTrace.chips}}" wx:key="key" class="public-trace-chip public-trace-chip-{{item.tone}}">
+        <text class="public-trace-label">{{item.label}}</text>
+        <text class="public-trace-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="public-trace-note">{{publicTrace.note}}</view>
+    <view wx:if="{{publicTrace.actions.length}}" class="public-trace-actions">
+      <button
+        wx:for="{{publicTrace.actions}}"
+        wx:key="key"
+        class="public-trace-action {{item.tone === 'primary' ? 'public-trace-action-primary' : ''}}"
+        data-action="{{item.key}}"
+        bindtap="handlePublicTraceAction"
+      >
+        {{item.label}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{!entries.length}}" class="empty-state">
+    <view class="section-title">还没有记录</view>
+    <view class="empty-copy">今天写下一件小事，花盆就会开始发芽。</view>
+    <button class="primary-action" bindtap="goHome">去浇水</button>
+  </view>
+
+  <view wx:if="{{entries.length}}" class="search-card">
+    <label class="search-label" for="memorySearch">找一件小事</label>
+    <view class="search-box">
+      <input
+        id="memorySearch"
+        class="search-input"
+        value="{{searchQuery}}"
+        bindinput="onSearchInput"
+        placeholder="搜咖啡、小猫、下雨，或某个心情"
+      />
+      <button wx:if="{{searchQuery}}" class="clear-search" bindtap="clearSearch">清空</button>
+    </view>
+    <view class="mood-filter-row">
+      <button class="mood-filter {{activeMood === 'all' ? 'active-mood' : ''}}" data-mood="all" bindtap="switchMood">全部心情</button>
+      <button wx:for="{{moodFilters}}" wx:key="label" class="mood-filter {{activeMood === item.label ? 'active-mood' : ''}}" data-mood="{{item.label}}" bindtap="switchMood">{{item.label}} {{item.count}}</button>
+    </view>
+    <view class="result-summary">{{resultSummary}}</view>
+  </view>
+
+  <view wx:if="{{entries.length}}" class="list-tools">
+    <view class="section-title">{{viewMode === 'month' ? calendar.month + ' 记录' : '全部记录'}}</view>
+    <view class="view-toggle">
+      <button class="toggle-button {{viewMode === 'month' ? 'active-toggle' : ''}}" data-mode="month" bindtap="switchViewMode">本月</button>
+      <button class="toggle-button {{viewMode === 'all' ? 'active-toggle' : ''}}" data-mode="all" bindtap="switchViewMode">全部</button>
+    </view>
+  </view>
+
+  <view wx:if="{{entries.length && historyEmpty}}" class="empty-month">
+    <view class="empty-month-title">{{historyEmpty.title}}</view>
+    <view class="empty-month-copy">{{historyEmpty.message}}</view>
+    <view class="empty-month-actions">
+      <button
+        wx:for="{{historyEmpty.actions}}"
+        wx:key="key"
+        class="empty-month-action {{item.tone === 'primary' ? 'empty-month-action-primary' : ''}}"
+        data-action="{{item.key}}"
+        bindtap="handleEmptyAction"
+      >
+        {{item.label}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:for="{{visibleEntries}}" wx:key="id" class="entry-card">
+    <view class="entry-top">
+      <view>
+        <view class="entry-date">{{item.date}}</view>
+        <view class="entry-mood">{{item.traits.moodLabel}}</view>
+        <view wx:if="{{item.publicTrace}}" class="entry-public-mark entry-public-{{item.publicTrace.tone}}">{{item.publicTrace.label}}</view>
+      </view>
+      <view class="entry-actions">
+        <button class="edit-button" data-date="{{item.date}}" bindtap="editEntry">编辑</button>
+        <button class="delete-button" data-id="{{item.id}}" bindtap="confirmDelete">删除</button>
+      </view>
+    </view>
+    <view class="entry-text">{{item.text}}</view>
+    <view class="swatches">
+      <view wx:for="{{item.traits.colors}}" wx:for-item="color" wx:key="*this" class="swatch" style="background:{{color}}"></view>
+    </view>
+  </view>
+</view>

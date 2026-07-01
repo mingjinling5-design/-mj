@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "小花基因",
+  "usingComponents": {
+    "plant-preview": "/components/plant-preview/plant-preview"
+  }
+}

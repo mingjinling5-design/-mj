@@ -1,0 +1,276 @@
+<view class="page-shell home">
+  <view class="topbar">
+    <view>
+      <text class="eyebrow">{{today}}</text>
+      <view class="title">我的花盆</view>
+    </view>
+    <view class="status {{plant.state.isWilted ? 'status-wilted' : ''}}">{{plant.state.label}}</view>
+  </view>
+
+  <plant-preview plant="{{plant}}" decoration="{{potDecoration}}" mode="large" />
+
+  <view class="entry-panel">
+    <label class="field-label" for="entryText">今天的小事</label>
+    <view class="prompt-head">
+      <view>
+        <view class="prompt-title">{{promptDeck.title}}</view>
+        <view class="prompt-copy">{{promptDeck.message}}</view>
+      </view>
+      <view class="prompt-badge">灵感</view>
+    </view>
+    <view class="prompt-row">
+      <button wx:for="{{prompts}}" wx:key="*this" class="prompt-chip" data-prompt="{{item}}" bindtap="applyPrompt">{{item}}</button>
+    </view>
+    <textarea
+      id="entryText"
+      class="entry-input"
+      maxlength="120"
+      value="{{draft}}"
+      bindinput="onInput"
+      placeholder="喝了一杯好喝的咖啡，看到了一只很肥的小猫"
+      auto-height
+    />
+    <view class="entry-tools">
+      <picker mode="date" value="{{entryDate}}" end="{{today}}" bindchange="onDateChange">
+        <view class="date-pill">{{entryDate}}</view>
+      </picker>
+      <view class="entry-side">
+        <text wx:if="{{draftStatus}}" class="draft-status">{{draftStatus}}</text>
+        <text class="counter">{{draft.length}}/120</text>
+      </view>
+    </view>
+    <view class="date-context date-context-{{dateContext.mode}}">
+      <view>
+        <view class="date-context-title">{{dateContext.title}}</view>
+        <view class="date-context-copy">{{dateContext.message}}</view>
+      </view>
+      <view class="date-context-chips">
+        <view wx:for="{{dateContext.chips}}" wx:key="key" class="date-context-chip date-context-chip-{{item.tone}}">
+          <text>{{item.label}}</text>
+          <text>{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="draft-preview draft-preview-{{draftPreview.state}}">
+      <view class="draft-preview-head">
+        <view>
+          <view class="draft-preview-kicker">草稿预览</view>
+          <view class="draft-preview-title">{{draftPreview.title}}</view>
+        </view>
+        <view class="draft-preview-mood">{{draftPreview.moodLabel}}</view>
+      </view>
+      <view class="draft-preview-copy">{{draftPreview.message}}</view>
+      <view class="draft-preview-row">
+        <view class="draft-preview-swatches">
+          <view wx:for="{{draftPreview.colors}}" wx:key="*this" class="draft-preview-swatch" style="background:{{item}}"></view>
+        </view>
+        <view class="draft-preview-helper">{{draftPreview.helperText}}</view>
+      </view>
+    </view>
+    <view wx:if="{{error}}" class="form-error">{{error}}</view>
+    <button class="primary-action" bindtap="saveEntry">{{saveButtonLabel}}</button>
+  </view>
+
+  <view wx:if="{{growthMoment.state !== 'empty'}}" class="growth-moment growth-moment-{{growthMoment.tone}}">
+    <view class="growth-moment-head">
+      <view>
+        <view class="growth-moment-kicker">成长瞬间</view>
+        <view class="growth-moment-title">{{growthMoment.title}}</view>
+      </view>
+      <view class="growth-moment-badge">{{growthMoment.badge}}</view>
+    </view>
+    <view class="growth-moment-copy">{{growthMoment.message}}</view>
+    <view class="growth-moment-row">
+      <view class="growth-moment-chips">
+        <view wx:for="{{growthMoment.chips}}" wx:key="key" class="growth-moment-chip growth-chip-{{item.tone}}">
+          <text>{{item.label}}</text>
+          <text>{{item.value}}</text>
+        </view>
+      </view>
+      <view class="growth-moment-swatches">
+        <view wx:for="{{growthMoment.colors}}" wx:key="*this" class="growth-moment-swatch" style="background:{{item}}"></view>
+      </view>
+    </view>
+    <view class="growth-moment-note">{{growthMoment.note}}</view>
+  </view>
+
+  <view class="ambient-card ambient-{{ambientScene.tone}} ambient-season-{{ambientScene.season}}">
+    <view class="ambient-head">
+      <view>
+        <view class="ambient-kicker">{{ambientScene.seasonLabel}} · {{ambientScene.badge}}</view>
+        <view class="ambient-title">{{ambientScene.title}}</view>
+      </view>
+      <view class="ambient-swatch-row">
+        <view wx:for="{{ambientScene.palette}}" wx:key="*this" class="ambient-swatch" style="background:{{item}}"></view>
+      </view>
+    </view>
+    <view class="ambient-copy">{{ambientScene.message}}</view>
+    <view class="ambient-chips">
+      <view wx:for="{{ambientScene.chips}}" wx:key="key" class="ambient-chip">
+        <text>{{item.label}}</text>
+        <text>{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="memory-echo-card memory-echo-{{memoryEcho.tone}}">
+    <view class="memory-echo-head">
+      <view>
+        <view class="memory-echo-kicker">本地回看</view>
+        <view class="memory-echo-title">{{memoryEcho.title}}</view>
+      </view>
+      <view class="memory-echo-badge">{{memoryEcho.state === 'ready' ? '有回声' : '等待中'}}</view>
+    </view>
+    <view class="memory-echo-message">{{memoryEcho.message}}</view>
+    <view wx:if="{{memoryEcho.echo}}" class="memory-echo-quote">
+      <view class="memory-echo-date">{{memoryEcho.echo.date}} · {{memoryEcho.echo.moodLabel}}</view>
+      <view class="memory-echo-text">{{memoryEcho.echo.text}}</view>
+    </view>
+    <view class="memory-echo-prompt">{{memoryEcho.prompt}}</view>
+    <view class="memory-echo-chips">
+      <view wx:for="{{memoryEcho.chips}}" wx:key="key" class="memory-echo-chip">
+        <text>{{item.label}}</text>
+        <text>{{item.value}}</text>
+      </view>
+    </view>
+    <button class="memory-echo-action" bindtap="applyMemoryEchoPrompt" disabled="{{!memoryEcho.starterText}}">{{memoryEcho.actionLabel}}</button>
+    <view class="memory-echo-note">{{memoryEcho.note}}</view>
+  </view>
+
+  <view wx:if="{{showWelcomeCard}}" class="welcome-card" aria-label="首次使用说明">
+    <view class="welcome-head">
+      <view>
+        <view class="welcome-kicker">第一次照看前</view>
+        <view class="welcome-title">这里先是一只只属于你的空花盆</view>
+      </view>
+      <button class="welcome-close" bindtap="dismissWelcomeCard" aria-label="关闭首次说明">我知道了</button>
+    </view>
+    <view class="welcome-copy">现在的记录、草稿和花园互动都保存在本机；只有你主动点击公开展示，才会把小花放进本地模拟花园。</view>
+    <view class="welcome-points">
+      <view class="welcome-point">
+        <view class="welcome-dot"></view>
+        <text>默认私密</text>
+      </view>
+      <view class="welcome-point">
+        <view class="welcome-dot"></view>
+        <text>可随时补写恢复</text>
+      </view>
+      <view class="welcome-point">
+        <view class="welcome-dot"></view>
+        <text>云同步尚未启用</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="care-card care-{{careSummary.tone}}">
+    <view class="care-card-head">
+      <view>
+        <view class="care-title">{{careSummary.title}}</view>
+        <view class="care-message">{{careSummary.message}}</view>
+      </view>
+      <view class="care-streak">
+        <text class="care-streak-num">{{careSummary.streak}}</text>
+        <text class="care-streak-label">连浇</text>
+      </view>
+    </view>
+    <view class="water-meter" aria-label="小花水分进度">
+      <view class="water-meter-fill" style="width:{{careSummary.waterLevel}}%"></view>
+    </view>
+    <view class="care-meta">
+      <text>{{careSummary.hasTodayEntry ? '今天已完成' : '今天待记录'}}</text>
+      <text>{{careSummary.waterHint}}</text>
+    </view>
+    <view class="care-steps">
+      <view wx:for="{{careSummary.steps}}" wx:key="key" class="care-step {{item.done ? 'is-done' : ''}}">
+        <view class="care-step-dot"></view>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+    <view class="care-plan care-plan-{{carePlan.tone}}">
+      <view class="care-plan-head">
+        <view>
+          <view class="care-plan-title">{{carePlan.title}}</view>
+          <view class="care-plan-copy">{{carePlan.message}}</view>
+        </view>
+        <view class="care-plan-action">{{carePlan.primaryAction}}</view>
+      </view>
+      <view class="care-plan-tasks">
+        <view wx:for="{{carePlan.tasks}}" wx:key="key" class="care-plan-task {{item.done ? 'care-plan-task-done' : ''}}">
+          <view class="care-plan-dot"></view>
+          <text>{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showPlantReply && plantReply}}" class="reply-card reply-{{plantReply.tone}}">
+    <view class="reply-head">
+      <view>
+        <view class="reply-kicker">小花回信</view>
+        <view class="reply-title">{{plantReply.title}}</view>
+      </view>
+      <view class="reply-status">{{plantReply.meta}}</view>
+    </view>
+    <view class="reply-text">{{plantReply.text}}</view>
+    <view wx:if="{{plantReply.chips.length}}" class="reply-chips">
+      <view wx:for="{{plantReply.chips}}" wx:key="*this" class="reply-chip">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="gene-row">
+    <view class="gene-chip">情绪 {{plant.traits.moodLabel}}</view>
+    <view class="swatches">
+      <view wx:for="{{plant.traits.colors}}" wx:key="*this" class="swatch" style="background:{{item}}"></view>
+    </view>
+  </view>
+  <button class="detail-action" bindtap="goPlantDetail">查看小花基因</button>
+
+  <view wx:if="{{plant.state.isWilted}}" class="care-note">
+    {{careNote}}
+  </view>
+
+  <view wx:if="{{entries.length}}" class="entry-panel public-entry-panel">
+    <view wx:if="{{entries.length}}" class="public-preview-card public-preview-{{publicPreview.tone}}">
+      <view class="public-preview-head">
+        <view>
+          <view class="public-preview-title">{{publicPreview.title}}</view>
+          <view class="public-preview-copy">{{publicPreview.warningText}}</view>
+        </view>
+        <view class="public-preview-badge">{{publicPreview.reviewLabel}}</view>
+      </view>
+      <view class="public-preview-grid">
+        <view wx:for="{{publicPreview.visibleFields}}" wx:key="key" class="public-preview-item">
+          <text class="public-preview-label">{{item.label}}</text>
+          <text class="public-preview-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!publicPreview.canPublish}}" class="public-preview-review public-preview-review-{{publicPreview.tone}}">{{publicPreview.reviewMessage}}</view>
+    </view>
+    <view wx:if="{{entries.length}}" class="public-status-card public-status-{{publicStatus.tone}}">
+      <view class="public-status-head">
+        <view>
+          <view class="public-status-kicker">公开状态</view>
+          <view class="public-status-title">{{publicStatus.title}}</view>
+        </view>
+        <view class="public-status-badge">{{publicStatus.badge}}</view>
+      </view>
+      <view class="public-status-copy">{{publicStatus.message}}</view>
+      <view class="public-status-grid">
+        <view wx:for="{{publicStatus.chips}}" wx:key="key" class="public-status-chip public-status-chip-{{item.tone}}">
+          <text class="public-status-label">{{item.label}}</text>
+          <text class="public-status-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="public-status-note">{{publicStatus.note}}</view>
+    </view>
+    <button class="ghost-action" bindtap="handlePublicStatusAction" disabled="{{publicActionDisabled}}">{{publicStatus.actionHint}}</button>
+  </view>
+
+  <view class="history" wx:if="{{entries.length}}">
+    <view class="section-title">最近记录</view>
+    <view wx:for="{{recentEntries}}" wx:key="id" class="history-item">
+      <text class="history-date">{{item.date}}</text>
+      <text class="history-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

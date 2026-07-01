@@ -1,0 +1,173 @@
+{
+  "version": "preview-api-v1",
+  "scope": "browser-local-preview",
+  "baseUrl": "http://localhost:4173",
+  "stateFile": "preview/.state.json",
+  "client": "preview/api-client.js",
+  "types": "preview/api-client.d.ts",
+  "openapi": "docs/preview-openapi.json",
+  "boundary": "These endpoints are for the local browser preview only. They are not production WeChat cloud APIs.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "category": "health",
+      "stateChange": "read",
+      "summary": "Read a lightweight local preview health report without building the full snapshot."
+    },
+    {
+      "method": "GET",
+      "path": "/api/state",
+      "category": "snapshot",
+      "stateChange": "read",
+      "summary": "Read the full browser preview snapshot."
+    },
+    {
+      "method": "GET",
+      "path": "/api/backup",
+      "category": "backup",
+      "stateChange": "read",
+      "summary": "Export the local preview backup text and preview summary."
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback",
+      "category": "feedback",
+      "stateChange": "read",
+      "summary": "Read the local internal-testing feedback center summary and latest feedback items."
+    },
+    {
+      "method": "GET",
+      "path": "/api/feedback/export",
+      "category": "feedback",
+      "stateChange": "read",
+      "summary": "Export local internal-testing feedback as a standalone JSON text."
+    },
+    {
+      "method": "POST",
+      "path": "/api/entry",
+      "category": "entry",
+      "stateChange": "write",
+      "summary": "Save or update a dated entry, clear that date draft, and recalculate derived state."
+    },
+    {
+      "method": "POST",
+      "path": "/api/entry/delete",
+      "category": "entry",
+      "stateChange": "write",
+      "summary": "Delete one local entry and recalculate derived state."
+    },
+    {
+      "method": "POST",
+      "path": "/api/draft",
+      "category": "draft",
+      "stateChange": "write",
+      "summary": "Save a dated local draft without creating an official entry."
+    },
+    {
+      "method": "POST",
+      "path": "/api/draft-preview",
+      "category": "draft",
+      "stateChange": "derive",
+      "summary": "Build local validation and mood preview for draft text."
+    },
+    {
+      "method": "POST",
+      "path": "/api/draft/delete",
+      "category": "draft",
+      "stateChange": "write",
+      "summary": "Delete one dated local draft."
+    },
+    {
+      "method": "POST",
+      "path": "/api/history",
+      "category": "history",
+      "stateChange": "derive",
+      "summary": "Build a filtered history snapshot by month, view mode, query, and mood."
+    },
+    {
+      "method": "POST",
+      "path": "/api/publish",
+      "category": "garden",
+      "stateChange": "write",
+      "summary": "Publish the current plant as a local garden snapshot."
+    },
+    {
+      "method": "POST",
+      "path": "/api/unpublish",
+      "category": "garden",
+      "stateChange": "write",
+      "summary": "Remove the user's own local garden snapshot."
+    },
+    {
+      "method": "POST",
+      "path": "/api/like",
+      "category": "garden",
+      "stateChange": "write",
+      "summary": "Toggle a local like on a garden bloom."
+    },
+    {
+      "method": "POST",
+      "path": "/api/comment",
+      "category": "garden",
+      "stateChange": "write",
+      "summary": "Add a locally validated comment to a garden bloom."
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings",
+      "category": "settings",
+      "stateChange": "write",
+      "summary": "Patch local preview settings and rebuild the snapshot."
+    },
+    {
+      "method": "POST",
+      "path": "/api/backup/preview",
+      "category": "backup",
+      "stateChange": "derive",
+      "summary": "Preview whether backup text can be imported and what it contains."
+    },
+    {
+      "method": "POST",
+      "path": "/api/backup/import",
+      "category": "backup",
+      "stateChange": "write",
+      "summary": "Import valid backup text into the local preview store."
+    },
+    {
+      "method": "POST",
+      "path": "/api/feedback/submit",
+      "category": "feedback",
+      "stateChange": "write",
+      "summary": "Submit one local internal-testing feedback item and rebuild the preview snapshot."
+    },
+    {
+      "method": "POST",
+      "path": "/api/feedback/clear",
+      "category": "feedback",
+      "stateChange": "write",
+      "summary": "Clear local internal-testing feedback without touching entries, drafts, garden cache, or settings."
+    },
+    {
+      "method": "POST",
+      "path": "/api/seed",
+      "category": "debug",
+      "stateChange": "write",
+      "summary": "Seed local demo entries for quick preview."
+    },
+    {
+      "method": "POST",
+      "path": "/api/seed-wilted",
+      "category": "debug",
+      "stateChange": "write",
+      "summary": "Reset to a wilted demo state for recovery testing."
+    },
+    {
+      "method": "POST",
+      "path": "/api/reset",
+      "category": "debug",
+      "stateChange": "write",
+      "summary": "Clear entries, drafts, and garden cache in the local preview store."
+    }
+  ]
+}

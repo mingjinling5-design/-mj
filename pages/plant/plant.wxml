@@ -1,0 +1,230 @@
+<view class="page-shell plant-page">
+  <view class="plant-head">
+    <view>
+      <text class="eyebrow">Bloom Gene</text>
+      <view class="title">小花基因</view>
+    </view>
+    <view class="status {{plant.state.isWilted ? 'status-wilted' : ''}}">{{plant.state.label}}</view>
+  </view>
+
+  <view class="preview-card {{plant.state.isWilted ? 'is-wilted' : ''}}">
+    <view class="section-title">当前样子</view>
+    <plant-preview plant="{{plant}}" decoration="{{potDecoration}}" mode="large" />
+  </view>
+
+  <view class="hero-gene">
+    <view class="identity-mark">
+      <view class="gene-number">{{entries.length}}</view>
+      <view class="identity-code">{{identity.code}}</view>
+    </view>
+    <view>
+      <view class="section-title">{{identity.name}}</view>
+      <view class="identity-meta">{{identity.rarityLabel}} · {{plant.traits.moodLabel}}</view>
+      <view class="gene-copy">{{identity.discoveryText}}</view>
+    </view>
+  </view>
+
+  <view class="plant-language-card plant-language-{{plantLanguage.tone}}">
+    <view class="plant-language-head">
+      <view>
+        <view class="plant-language-kicker">花语便签</view>
+        <view class="plant-language-title">{{plantLanguage.title}}</view>
+      </view>
+      <view class="plant-language-badge">{{plantLanguage.state === 'ready' ? '本机' : plantLanguage.state === 'wilted' ? '等水' : '空盆'}}</view>
+    </view>
+    <view class="plant-language-quote">{{plantLanguage.quote}}</view>
+    <view class="plant-language-copy">{{plantLanguage.message}}</view>
+    <view class="plant-language-grid">
+      <view wx:for="{{plantLanguage.chips}}" wx:key="key" class="plant-language-chip plant-language-chip-{{item.tone}}">
+        <text class="plant-language-label">{{item.label}}</text>
+        <text class="plant-language-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="plant-language-note">{{plantLanguage.note}}</view>
+    <button class="plant-language-action {{plantLanguage.state === 'ready' ? '' : 'plant-language-action-primary'}}" bindtap="goHome">
+      {{plantLanguage.actionLabel}}
+    </button>
+  </view>
+
+  <view class="next-growth-card next-growth-{{nextGrowth.tone}}">
+    <view class="next-growth-head">
+      <view>
+        <view class="next-growth-kicker">下次生长</view>
+        <view class="next-growth-title">{{nextGrowth.title}}</view>
+      </view>
+      <view class="next-growth-badge">{{nextGrowth.badge}}</view>
+    </view>
+    <view class="next-growth-copy">{{nextGrowth.message}}</view>
+    <view class="next-growth-prompts">
+      <view wx:for="{{nextGrowth.prompts}}" wx:key="*this" class="next-growth-prompt">{{item}}</view>
+    </view>
+    <view class="next-growth-grid">
+      <view wx:for="{{nextGrowth.chips}}" wx:key="key" class="next-growth-chip next-chip-{{item.tone}}">
+        <text class="next-growth-label">{{item.label}}</text>
+        <text class="next-growth-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="next-growth-note">{{nextGrowth.note}}</view>
+    <button class="next-growth-action" bindtap="goHome">去写下一件小事</button>
+  </view>
+
+  <view class="decor-card">
+    <view class="decor-head">
+      <view>
+        <view class="section-title">{{potDecoration.title}}</view>
+        <view class="decor-copy">{{potDecoration.message}}</view>
+      </view>
+      <view class="decor-count">{{potDecoration.completionText}}</view>
+    </view>
+    <view wx:if="{{potDecoration.nextItem}}" class="decor-next tone-{{potDecoration.nextItem.tone}}">
+      <view class="decor-mark">{{potDecoration.nextItem.glyph}}</view>
+      <view class="decor-next-main">
+        <view class="decor-next-title">下一枚 · {{potDecoration.nextItem.title}}</view>
+        <view class="decor-next-desc">{{potDecoration.nextItem.description}}</view>
+        <view class="decor-progress-track">
+          <view class="decor-progress-fill" style="width:{{potDecoration.nextItem.percent}}%"></view>
+        </view>
+        <view class="decor-progress-text">{{potDecoration.nextItem.progressText}}</view>
+      </view>
+    </view>
+    <view class="decor-grid">
+      <view wx:for="{{potDecoration.items}}" wx:key="key" class="decor-item {{item.done ? 'decor-unlocked' : 'decor-locked'}} tone-{{item.tone}}">
+        <view class="decor-item-mark">{{item.glyph}}</view>
+        <view class="decor-item-title">{{item.title}}</view>
+        <view class="decor-item-progress">{{item.progressText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="timeline-card">
+    <view class="timeline-head">
+      <view>
+        <view class="section-title">成长时间线</view>
+        <view class="timeline-copy">{{growthTimeline.message}}</view>
+      </view>
+      <view class="timeline-count">{{growthTimeline.total}}</view>
+    </view>
+    <view wx:if="{{growthTimeline.items.length}}" class="timeline-list">
+      <view wx:for="{{growthTimeline.items}}" wx:key="key" class="timeline-item {{item.isLatest ? 'timeline-latest' : ''}}">
+        <view class="timeline-dot" style="background:{{item.accentColor}}"></view>
+        <view class="timeline-body">
+          <view class="timeline-top">
+            <view>
+              <view class="timeline-title">{{item.title}}</view>
+              <view class="timeline-meta">{{item.date}} · {{item.moodLabel}} · {{item.stageText}}</view>
+            </view>
+            <view class="timeline-chip" style="background:{{item.color}}">{{item.leafLabel}}</view>
+          </view>
+          <view class="timeline-text">{{item.text}}</view>
+          <view class="timeline-tags">
+            <text>{{item.flowerLabel}}</text>
+            <text>{{item.isLatest ? '最近一次' : '成长痕迹'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="timeline-empty">{{growthTimeline.title}}</view>
+  </view>
+
+  <view class="gene-card">
+    <view class="section-title">当前基因</view>
+    <view wx:for="{{geneRows}}" wx:key="label" class="gene-row">
+      <text class="gene-label">{{item.label}}</text>
+      <text class="gene-value">{{item.value}}</text>
+    </view>
+  </view>
+
+  <view class="gene-insight-card">
+    <view class="section-title">为什么长成这样</view>
+    <view class="gene-insight-title">{{geneInsight.title}}</view>
+    <view class="gene-insight-copy">{{geneInsight.message}}</view>
+    <view class="gene-insight-grid">
+      <view wx:for="{{geneInsight.chips}}" wx:key="key" class="gene-insight-chip">
+        <text class="gene-insight-label">{{item.label}}</text>
+        <text class="gene-insight-value">{{item.value}}</text>
+      </view>
+    </view>
+    <view class="gene-insight-notes">
+      <view wx:for="{{geneInsight.notes}}" wx:key="*this" class="gene-insight-note">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="gene-card">
+    <view class="section-title">颜色来源</view>
+    <view wx:for="{{colorRows}}" wx:key="key" class="color-row">
+      <view class="swatch" style="background:{{item.color}}"></view>
+      <text class="gene-label">{{item.label}}</text>
+      <text class="gene-value">{{item.color}}</text>
+    </view>
+  </view>
+
+  <view class="gene-card" wx:if="{{recentEntries.length}}">
+    <view class="section-title">最近的小事</view>
+    <view wx:for="{{recentEntries}}" wx:key="id" class="entry-mini">
+      <view class="entry-date">{{item.date}} · {{item.traits.moodLabel}}</view>
+      <view class="entry-text">{{item.text}}</view>
+    </view>
+  </view>
+
+  <view class="gene-card" wx:if="{{shareText}}">
+    <view class="section-title">分享卡片预览</view>
+    <view wx:if="{{sharePosterCard}}" class="poster-card" style="background:{{sharePosterCard.palette.surface}}">
+      <view class="poster-ribbon" style="background:{{sharePosterCard.palette.primary}}"></view>
+      <view class="poster-top">
+        <view>
+          <view class="poster-kicker">{{sharePosterCard.footer}}</view>
+          <view class="poster-title">{{sharePosterCard.title}}</view>
+        </view>
+        <view class="poster-status">{{sharePosterCard.statusLabel}}</view>
+      </view>
+      <view class="poster-plant">
+        <view class="poster-stem" style="background:{{sharePosterCard.palette.primary}}"></view>
+        <view class="poster-leaf poster-leaf-left" style="background:{{sharePosterCard.palette.secondary}}"></view>
+        <view class="poster-leaf poster-leaf-right" style="background:{{sharePosterCard.palette.accent}}"></view>
+        <view class="poster-bloom" style="background:{{sharePosterCard.palette.bloom}}"></view>
+        <view class="poster-pot" style="background:{{plant.potTone}}"></view>
+      </view>
+      <view class="poster-copy">{{sharePosterCard.subtitle}}</view>
+      <view class="poster-metrics">
+        <view wx:for="{{sharePosterCard.metrics}}" wx:key="label" class="poster-metric">
+          <view class="poster-metric-value">{{item.value}}</view>
+          <view class="poster-metric-label">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="poster-state">{{sharePosterCard.state.text}}</view>
+    </view>
+    <view wx:if="{{shareCard}}" class="share-title">{{shareCard.title}}</view>
+    <view class="share-preview">{{shareText}}</view>
+    <view wx:if="{{shareCard}}" class="share-tags">
+      <view wx:for="{{shareCard.tags}}" wx:key="*this" class="share-tag">{{item}}</view>
+    </view>
+    <view wx:if="{{posterReadiness}}" class="poster-readiness readiness-{{posterReadiness.tone}}">
+      <view class="poster-readiness-head">
+        <view>
+          <view class="poster-readiness-kicker">海报能力预检</view>
+          <view class="poster-readiness-title">{{posterReadiness.title}}</view>
+        </view>
+        <view class="poster-readiness-badge">{{posterReadiness.ready ? 'Ready' : 'Local'}}</view>
+      </view>
+      <view class="poster-readiness-copy">{{posterReadiness.message}}</view>
+      <view class="poster-readiness-grid">
+        <view wx:for="{{posterReadiness.chips}}" wx:key="key" class="poster-readiness-chip readiness-chip-{{item.tone}}">
+          <text class="poster-readiness-label">{{item.label}}</text>
+          <text class="poster-readiness-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="poster-readiness-steps">
+        <view wx:for="{{posterReadiness.steps}}" wx:key="key" class="poster-readiness-step {{item.done ? 'poster-readiness-step-done' : ''}}">
+          <view class="poster-readiness-dot"></view>
+          <view class="poster-readiness-step-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!entries.length}}" class="empty-card">
+    <view class="section-title">还没有基因</view>
+    <view class="gene-copy">写下第一件小事后，这里会出现它的颜色和形状。</view>
+    <button class="action-button" bindtap="goHome">去写一件小事</button>
+  </view>
+</view>

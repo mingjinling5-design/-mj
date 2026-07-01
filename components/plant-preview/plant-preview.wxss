@@ -1,0 +1,559 @@
+.plant-preview {
+  align-items: center;
+  background: #f7efe3;
+  border: 1rpx solid rgba(228, 214, 194, 0.86);
+  border-radius: 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.plant-preview:active {
+  opacity: 0.96;
+}
+
+.plant-preview.large {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  height: 620rpx;
+  margin: 0 0 10rpx;
+  padding-bottom: 72rpx;
+}
+
+.plant-preview.large::before {
+  background: rgba(255, 248, 232, 0.82);
+  border-radius: 50%;
+  content: "";
+  height: 430rpx;
+  left: 50%;
+  opacity: 0.88;
+  position: absolute;
+  top: 64rpx;
+  transform: translateX(-50%);
+  width: 500rpx;
+  z-index: 0;
+}
+
+.plant-preview.large::after {
+  background: rgba(99, 78, 48, 0.12);
+  border-radius: 50%;
+  bottom: 62rpx;
+  content: "";
+  height: 36rpx;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 360rpx;
+  z-index: 1;
+}
+
+.plant-touch-bubble {
+  background: rgba(255, 250, 243, 0.94);
+  border: 1rpx solid rgba(128, 96, 29, 0.18);
+  border-radius: 999rpx;
+  color: #80601d;
+  font-size: 22rpx;
+  font-weight: 900;
+  left: 24rpx;
+  line-height: 1.25;
+  max-width: 320rpx;
+  padding: 10rpx 16rpx;
+  position: absolute;
+  top: 22rpx;
+  word-break: break-word;
+  z-index: 8;
+}
+
+.mini .plant-touch-bubble {
+  font-size: 20rpx;
+  left: 16rpx;
+  max-width: 220rpx;
+  padding: 8rpx 12rpx;
+  top: 16rpx;
+}
+
+.plant-preview.mini {
+  height: 330rpx;
+  padding-bottom: 32rpx;
+}
+
+.light-panel {
+  background: rgba(239, 247, 235, 0.5);
+  border-radius: 999rpx;
+  height: 320rpx;
+  left: 50%;
+  opacity: 0.88;
+  position: absolute;
+  top: 104rpx;
+  transform: translateX(-50%);
+  width: 420rpx;
+  z-index: 0;
+}
+
+.light-panel::before,
+.light-panel::after {
+  background: #e6b95f;
+  border-radius: 50%;
+  content: "";
+  height: 12rpx;
+  opacity: 0.78;
+  position: absolute;
+  width: 12rpx;
+}
+
+.light-panel::before {
+  box-shadow: 16rpx -16rpx 0 rgba(230, 185, 95, 0.35), -14rpx 16rpx 0 rgba(231, 153, 132, 0.42);
+  right: 54rpx;
+  top: 42rpx;
+}
+
+.light-panel::after {
+  background: #e79984;
+  bottom: 68rpx;
+  box-shadow: -16rpx -14rpx 0 rgba(230, 185, 95, 0.38), 18rpx 14rpx 0 rgba(231, 153, 132, 0.28);
+  left: 42rpx;
+}
+
+.plant-shape {
+  bottom: 168rpx;
+  height: 360rpx;
+  left: 0;
+  position: absolute;
+  right: 0;
+  transform-origin: 50% 100%;
+  z-index: 2;
+}
+
+.is-awake .plant-shape {
+  animation: plant-wiggle 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini.is-awake .plant-shape {
+  animation: plant-wiggle-mini 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini .plant-shape {
+  bottom: 106rpx;
+  height: 210rpx;
+  transform: scale(0.62);
+}
+
+.is-empty.large .plant-shape {
+  bottom: 226rpx;
+  height: 86rpx;
+}
+
+.is-empty.mini .plant-shape {
+  bottom: 126rpx;
+  height: 64rpx;
+  transform: scale(0.62);
+}
+
+.is-wilted .plant-shape {
+  filter: saturate(0.55);
+  opacity: 0.74;
+  transform: rotate(3deg) translateY(18rpx);
+}
+
+.mini.is-wilted .plant-shape {
+  opacity: 0.72;
+  transform: scale(0.62) rotate(3deg) translateY(14rpx);
+}
+
+.stem {
+  border-radius: 999rpx;
+  bottom: 0;
+  position: absolute;
+  transform-origin: 50% 100%;
+  width: 14rpx;
+}
+
+.stem::after {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999rpx;
+  content: "";
+  left: 3rpx;
+  position: absolute;
+  top: 10rpx;
+  bottom: 10rpx;
+  width: 3rpx;
+}
+
+.leaf,
+.flower {
+  position: absolute;
+}
+
+.leaf {
+  border-radius: 80% 10% 80% 10%;
+  overflow: hidden;
+  transform-origin: 100% 50%;
+}
+
+.leaf::before {
+  background: radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0) 48%);
+  border-radius: inherit;
+  content: "";
+  inset: 3rpx 5rpx 5rpx 6rpx;
+  opacity: 0.82;
+  position: absolute;
+}
+
+.leaf::after {
+  background: rgba(255, 255, 255, 0.46);
+  border-radius: 999rpx;
+  box-shadow: 16rpx -8rpx 0 -1rpx rgba(255, 255, 255, 0.24), 30rpx 8rpx 0 -1rpx rgba(30, 70, 42, 0.14);
+  content: "";
+  height: 3rpx;
+  left: 16%;
+  position: absolute;
+  right: 12%;
+  top: 50%;
+  transform: rotate(-8deg);
+}
+
+.leaf-round {
+  border-radius: 80% 45% 75% 45%;
+}
+
+.leaf-long {
+  border-radius: 100% 12% 100% 12%;
+}
+
+.leaf-heart {
+  border-radius: 75% 75% 20% 75%;
+}
+
+.leaf-thin {
+  border-radius: 100% 6% 100% 6%;
+  height: 28rpx !important;
+}
+
+.leaf-fern {
+  border-radius: 60% 12% 60% 12%;
+  box-shadow: 16rpx 14rpx 0 rgba(255, 255, 255, 0.22), inset -10rpx -10rpx 18rpx rgba(31, 52, 28, 0.18), 0 8rpx 14rpx rgba(53, 65, 39, 0.1);
+}
+
+.flower {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 50%;
+  box-shadow: none;
+  filter: saturate(0.96) drop-shadow(0 10rpx 12rpx rgba(75, 55, 42, 0.12));
+  height: 72rpx;
+  overflow: visible;
+  width: 72rpx;
+}
+
+.flower::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  inset: 10rpx;
+  opacity: 0.1;
+  position: absolute;
+  z-index: 0;
+}
+
+.flower::after {
+  background: radial-gradient(circle, currentColor, rgba(255, 255, 255, 0) 68%);
+  content: "";
+  inset: -12rpx;
+  opacity: 0.16;
+  position: absolute;
+  z-index: -1;
+}
+
+.flower-petal-segment {
+  border-radius: 74% 74% 62% 62%;
+  box-shadow: inset -7rpx -10rpx 12rpx rgba(112, 54, 42, 0.12), 0 5rpx 9rpx rgba(75, 55, 42, 0.1);
+  left: 50%;
+  overflow: hidden;
+  position: absolute;
+  top: 50%;
+  transform-origin: 50% 78%;
+  z-index: 1;
+}
+
+.flower-petal-segment::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+  border-radius: 999rpx;
+  content: "";
+  height: 58%;
+  left: 46%;
+  opacity: 0.72;
+  position: absolute;
+  top: 12%;
+  width: 3rpx;
+}
+
+.flower-calyx {
+  border-radius: 70% 70% 20% 20%;
+  bottom: 8rpx;
+  box-shadow: 12rpx 2rpx 0 -3rpx currentColor, -12rpx 2rpx 0 -3rpx currentColor;
+  height: 20rpx;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) rotate(180deg);
+  width: 32rpx;
+  z-index: 1;
+}
+
+.flower-center {
+  border: 2rpx solid rgba(255, 255, 255, 0.48);
+  border-radius: 50%;
+  box-shadow: inset -2rpx -3rpx 4rpx rgba(90, 54, 25, 0.12), 0 3rpx 6rpx rgba(86, 54, 32, 0.2);
+  height: 20rpx;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20rpx;
+  z-index: 3;
+}
+
+.petal-bell {
+  border-radius: 58% 58% 78% 78%;
+  transform-origin: 50% 22%;
+}
+
+.petal-cup {
+  border-radius: 80% 80% 52% 52%;
+}
+
+.petal-bud {
+  border-radius: 74% 74% 46% 46%;
+  box-shadow: inset -8rpx -10rpx 12rpx rgba(41, 65, 32, 0.12), 0 5rpx 8rpx rgba(75, 55, 42, 0.08);
+}
+
+.petal-star {
+  border-radius: 70% 70% 34% 34%;
+  clip-path: polygon(50% 0, 88% 36%, 64% 100%, 36% 100%, 12% 36%);
+}
+
+.flower-shape-bell .flower-center,
+.flower-shape-bud .flower-center {
+  height: 14rpx;
+  top: 58%;
+  width: 14rpx;
+}
+
+.flower-shape-bud::before {
+  opacity: 0.06;
+}
+
+.empty-sprout {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  right: 0;
+}
+
+.seed-dot {
+  background: #72563f;
+  border-radius: 50%;
+  height: 22rpx;
+  width: 22rpx;
+}
+
+.empty-sprout-label {
+  background: rgba(255, 250, 243, 0.86);
+  border: 1rpx solid rgba(128, 96, 29, 0.14);
+  border-radius: 999rpx;
+  color: #80601d;
+  font-size: 22rpx;
+  font-weight: 900;
+  line-height: 1.25;
+  padding: 8rpx 14rpx;
+}
+
+.mini .empty-sprout-label {
+  font-size: 19rpx;
+  padding: 6rpx 10rpx;
+}
+
+.pot {
+  border-radius: 18rpx 18rpx 42rpx 42rpx;
+  bottom: 72rpx;
+  box-shadow: 0 18rpx 26rpx rgba(76, 48, 28, 0.13);
+  height: 148rpx;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 300rpx;
+  z-index: 4;
+}
+
+.mini .pot {
+  border-radius: 14rpx 14rpx 32rpx 32rpx;
+  bottom: 32rpx;
+  height: 92rpx;
+  width: 206rpx;
+}
+
+.pot::before {
+  background: rgba(67, 41, 27, 0.18);
+  border-radius: 999rpx;
+  content: "";
+  height: 32rpx;
+  left: -22rpx;
+  position: absolute;
+  top: -12rpx;
+  width: 344rpx;
+}
+
+.pot::after {
+  background: linear-gradient(90deg, rgba(255, 233, 204, 0.26), rgba(90, 53, 28, 0.1)), radial-gradient(circle at 30% 56%, rgba(255, 236, 210, 0.16), transparent 34%), radial-gradient(circle at 64% 34%, rgba(93, 55, 30, 0.12), transparent 26%);
+  border-radius: 14rpx 14rpx 40rpx 40rpx;
+  bottom: 0;
+  content: "";
+  left: 0;
+  opacity: 0.68;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.mini .pot::before {
+  height: 24rpx;
+  left: -16rpx;
+  top: -10rpx;
+  width: 238rpx;
+}
+
+.soil {
+  border-radius: 999rpx;
+  box-shadow: inset 0 5rpx 10rpx rgba(38, 25, 17, 0.22);
+  height: 32rpx;
+  left: 20rpx;
+  position: absolute;
+  right: 20rpx;
+  top: -8rpx;
+}
+
+.mini .soil {
+  height: 24rpx;
+  left: 16rpx;
+  right: 16rpx;
+  top: -7rpx;
+}
+
+.decor-layer {
+  bottom: 88rpx;
+  height: 120rpx;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 360rpx;
+  z-index: 6;
+}
+
+.mini .decor-layer {
+  bottom: 42rpx;
+  height: 86rpx;
+  transform: translateX(-50%) scale(0.72);
+  width: 270rpx;
+}
+
+.pot-decor {
+  align-items: center;
+  background: #fff4df;
+  border: 2rpx solid rgba(128, 96, 29, 0.16);
+  border-radius: 999rpx;
+  color: #80601d;
+  display: flex;
+  font-size: 22rpx;
+  font-weight: 900;
+  height: 44rpx;
+  justify-content: center;
+  position: absolute;
+  width: 44rpx;
+}
+
+.pot-decor-seed {
+  left: 74rpx;
+  top: 22rpx;
+}
+
+.pot-decor-streak {
+  right: 70rpx;
+  top: 18rpx;
+}
+
+.pot-decor-collector {
+  bottom: 8rpx;
+  left: 118rpx;
+}
+
+.pot-decor-public {
+  bottom: 10rpx;
+  right: 112rpx;
+}
+
+.decor-tone-leaf {
+  background: #edf4e8;
+  border-color: #cfe4c4;
+  color: #2f6b4f;
+}
+
+.decor-tone-soil {
+  background: #fff4df;
+  border-color: #ecd5a9;
+  color: #80601d;
+}
+
+.decor-tone-calm {
+  background: #e7edf7;
+  border-color: #cdd8ed;
+  color: #465f91;
+}
+
+.decor-tone-spark {
+  background: #f8ebe6;
+  border-color: #edc8b5;
+  color: #9c3b2f;
+}
+
+@keyframes plant-wiggle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  35% {
+    transform: translateY(-8rpx) rotate(-2deg);
+  }
+
+  70% {
+    transform: translateY(-4rpx) rotate(2deg);
+  }
+
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes plant-wiggle-mini {
+  0% {
+    transform: scale(0.62) translateY(0) rotate(0deg);
+  }
+
+  35% {
+    transform: scale(0.62) translateY(-8rpx) rotate(-2deg);
+  }
+
+  70% {
+    transform: scale(0.62) translateY(-4rpx) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(0.62) translateY(0) rotate(0deg);
+  }
+}

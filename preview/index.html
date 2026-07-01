@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>每日小花本地预览</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">浏览器本地预览</p>
+          <h1>每日小花</h1>
+        </div>
+        <p class="runtime-note" id="runtimeNote">正在加载本机花盆。</p>
+      </header>
+
+      <nav class="tabbar" aria-label="预览页面">
+        <button class="tab-button is-active" type="button" data-view="home">花盆</button>
+        <button class="tab-button" type="button" data-view="plant">小花</button>
+        <button class="tab-button" type="button" data-view="history">记录</button>
+        <button class="tab-button" type="button" data-view="garden">花园</button>
+        <button class="tab-button" type="button" data-view="profile">我的</button>
+      </nav>
+
+      <main id="app" class="main-stage">
+        <section class="panel loading-panel">
+          <p class="eyebrow">Loading</p>
+          <h2>正在把小花盆搬到浏览器里</h2>
+          <p>这个入口会复用小程序服务层，只把运行外壳换成本地 Node 预览。</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="/api-client.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

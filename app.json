@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/plant/plant",
+    "pages/history/history",
+    "pages/garden/garden",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "navigationBarTitleText": "每日小花",
+    "navigationBarBackgroundColor": "#f6faee",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6faee",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#756d63",
+    "selectedColor": "#2f6b4f",
+    "backgroundColor": "#fbfaf3",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "花盆"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/garden/garden",
+        "text": "花园"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}
