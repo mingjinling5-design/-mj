@@ -1340,6 +1340,40 @@ function checkServices() {
   assert.strictEqual(draftService.getDraftText("2026-07-02"), "备份里也要带上的半句小事");
   draftService.clearAllDrafts();
   assert.strictEqual(backupService.buildBackupPreview("{bad").ok, false);
+  const beforeInvalidBackup = backupService.exportBackupText();
+  const invalidBackups = [
+    { entries: [null] },
+    { entries: [{ id: "broken", date: "2026-02-30", text: "损坏记录" }] },
+    { entries: [backup.data.entries[0], backup.data.entries[0]] },
+    { garden: [null] },
+    { garden: [{ id: "mine", comments: {} }] },
+    { garden: [{ id: "mine", plant: { traits: {} } }] },
+    { settings: true },
+    { settings: [] },
+    { drafts: { "2026-02-30": { text: "不存在的日期" } } },
+    { drafts: { "2026-07-02": { date: "2026-07-03", text: "错位草稿" } } }
+  ].concat([
+    null,
+    { leaves: {} },
+    { leaves: [null] },
+    { flowers: {} },
+    { flowers: [null] },
+    { flowers: [{ petals: {} }] },
+    { flowers: [{ petals: [null] }] }
+  ].map((stem) => ({
+    garden: [{ id: "mine", plant: Object.assign({}, plantPage.data.plant, { stems: [stem] }) }]
+  })));
+  invalidBackups.forEach((patch) => {
+    const invalidText = JSON.stringify(Object.assign({}, backup.data, patch));
+    assert.strictEqual(backupService.buildBackupPreview(invalidText).ok, false);
+    assert.strictEqual(backupService.importBackupText(invalidText).ok, false);
+    // exportedAt 会随时间变化，比较实际备份数据。
+    const before = JSON.parse(beforeInvalidBackup);
+    const after = backupService.createBackup();
+    delete before.exportedAt;
+    delete after.exportedAt;
+    assert.deepStrictEqual(after, before);
+  });
 
   let profilePageDefinition = null;
   global.Page = (definition) => {
