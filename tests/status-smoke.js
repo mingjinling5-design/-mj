@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -36,7 +37,7 @@ assert.ok(Object.prototype.hasOwnProperty.call(report, "formalWechatReady"));
 const packageJson = JSON.parse(read("package.json"));
 assert.strictEqual(packageJson.scripts.status, "node tests/status.js");
 assert.strictEqual(packageJson.scripts["test:status"], "node tests/status-smoke.js");
-assert.ok(packageJson.scripts.test.includes("tests/status-smoke.js"));
+assert.ok(hasSuite("tests/status-smoke.js"));
 
 ["README.md", "docs/USAGE.md", "docs/TEST_PLAN.md", "docs/COMPLETION_AUDIT.md"].forEach((file) => {
   assert.ok(read(file).includes("npm run status"), `${file} should mention npm run status`);

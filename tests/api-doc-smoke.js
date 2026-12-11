@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -108,10 +109,10 @@ assert.strictEqual(packageJson.scripts["test:openapi"], "node tests/openapi-smok
 assert.strictEqual(packageJson.scripts["test:api-contract"], "node tests/api-contract-smoke.js");
 assert.strictEqual(packageJson.scripts["test:api-client"], "node tests/api-client-smoke.js");
 assert.strictEqual(packageJson.scripts["test:api-types"], "node tests/api-types-smoke.js");
-assert.ok(packageJson.scripts.test.includes("tests/api-doc-smoke.js"), "npm test must include API doc smoke");
-assert.ok(packageJson.scripts.test.includes("tests/openapi-smoke.js"), "npm test must include OpenAPI smoke");
-assert.ok(packageJson.scripts.test.includes("tests/api-contract-smoke.js"), "npm test must include API contract smoke");
-assert.ok(packageJson.scripts.test.includes("tests/api-client-smoke.js"), "npm test must include API client smoke");
-assert.ok(packageJson.scripts.test.includes("tests/api-types-smoke.js"), "npm test must include API types smoke");
+assert.ok(hasSuite("tests/api-doc-smoke.js"), "test suites must include API doc smoke");
+assert.ok(hasSuite("tests/openapi-smoke.js"), "test suites must include OpenAPI smoke");
+assert.ok(hasSuite("tests/api-contract-smoke.js"), "test suites must include API contract smoke");
+assert.ok(hasSuite("tests/api-client-smoke.js"), "test suites must include API client smoke");
+assert.ok(hasSuite("tests/api-types-smoke.js"), "test suites must include API types smoke");
 
 console.log("api doc smoke ok");

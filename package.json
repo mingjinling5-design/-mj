@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node tests/smoke.js && node tests/preview-smoke.js && node tests/static-smoke.js && node tests/interaction-smoke.js && node tests/api-doc-smoke.js && node tests/openapi-smoke.js && node tests/api-contract-smoke.js && node tests/api-client-smoke.js && node tests/api-types-smoke.js && node tests/data-map-smoke.js && node tests/internal-guide-smoke.js && node tests/status-smoke.js && node tests/plant-perf.js",
+    "test": "node tests/run-all.js",
     "test:core": "node tests/smoke.js",
     "test:preview": "node tests/preview-smoke.js",
     "test:static": "node tests/static-smoke.js",

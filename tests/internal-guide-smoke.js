@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -65,6 +66,6 @@ assert.ok(usage.includes("docs/INTERNAL_TESTING_GUIDE.md"), "USAGE should mentio
 assert.ok(testPlan.includes("INTERNAL_TESTING_GUIDE.md"), "TEST_PLAN should mention internal testing guide");
 assert.ok(completionAudit.includes("INTERNAL_TESTING_GUIDE.md"), "COMPLETION_AUDIT should mention internal testing guide");
 assert.strictEqual(packageJson.scripts["test:internal-guide"], "node tests/internal-guide-smoke.js");
-assert.ok(packageJson.scripts.test.includes("tests/internal-guide-smoke.js"), "npm test should include internal guide smoke");
+assert.ok(hasSuite("tests/internal-guide-smoke.js"), "test suites should include internal guide smoke");
 
 console.log("internal guide smoke ok");

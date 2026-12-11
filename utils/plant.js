@@ -46,7 +46,18 @@ const KEYWORDS = {
   spark: ["新", "惊喜", "跑", "旅行", "音乐", "赢", "热", "冲", "亮", "发现"]
 };
 
+// 测试与预览可以固定"今天"，避免断言随真实日期漂移；正常运行保持 null。
+let todayOverride = null;
+
+function setTodayOverride(value) {
+  todayOverride = value || null;
+}
+
 function todayString(date) {
+  if (!date && todayOverride) {
+    return todayOverride;
+  }
+
   const d = date ? new Date(date) : new Date();
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, "0");
@@ -371,6 +382,7 @@ module.exports = {
   clearPlantCache,
   formatEntry,
   getPlantCacheInfo,
+  setTodayOverride,
   todayString,
   getWaterState
 };

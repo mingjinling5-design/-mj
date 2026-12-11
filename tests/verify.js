@@ -4,12 +4,12 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const npmCommand = "npm";
 
 function run(command, args) {
-  console.log(`\n> ${[command].concat(args).join(" ")}`);
+  const printable = [command].concat(args).join(" ");
+  console.log(`\n> ${printable}`);
   const result = process.platform === "win32"
-    ? childProcess.spawnSync([command].concat(args).join(" "), {
+    ? childProcess.spawnSync(`"${command}" ${args.join(" ")}`, {
       cwd: root,
       stdio: "inherit",
       shell: true
@@ -130,8 +130,9 @@ function scanMarkers() {
   console.log(`marker scan ok (${files.length} files)`);
 }
 
-run(npmCommand, ["test"]);
-run(npmCommand, ["run", "test:ui"]);
+// 直接用当前 node 可执行文件跑测试，不再依赖 npm 在 PATH 上。
+run(process.execPath, ["tests/run-all.js"]);
+run(process.execPath, ["tests/preview-ui-smoke.js"]);
 checkJavaScriptSyntax();
 scanMarkers();
 console.log("\nverify ok");

@@ -4,6 +4,12 @@ const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 
+const { DEFAULT_TODAY, freezeToday } = require("./support/fixed-today");
+const { hasSuite } = require("./support/suites");
+
+// 固定"今天"，否则"补写/更新/枯萎"这些断言会随真实运行日期漂移。
+freezeToday(DEFAULT_TODAY);
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 }
@@ -58,9 +64,9 @@ function checkProjectFiles() {
   readJson("sitemap.json");
   assert.strictEqual(app.pages.length, 5, "expected five pages");
   assert.strictEqual(app.tabBar.list.length, 4, "expected four tab items");
-  assert.ok(pkg.scripts.test.indexOf("node tests/static-smoke.js") >= 0, "expected npm test to include static smoke");
-  assert.ok(pkg.scripts.test.indexOf("node tests/interaction-smoke.js") >= 0, "expected npm test to include interaction smoke");
-  assert.ok(pkg.scripts.test.indexOf("node tests/plant-perf.js") >= 0, "expected npm test to include plant perf smoke");
+  assert.ok(hasSuite("tests/static-smoke.js"), "expected test suites to include static smoke");
+  assert.ok(hasSuite("tests/interaction-smoke.js"), "expected test suites to include interaction smoke");
+  assert.ok(hasSuite("tests/plant-perf.js"), "expected test suites to include plant perf smoke");
   assert.strictEqual(pkg.scripts["test:preview"], "node tests/preview-smoke.js", "expected npm test:preview script");
   assert.strictEqual(pkg.scripts["test:static"], "node tests/static-smoke.js", "expected npm test:static script");
   assert.strictEqual(pkg.scripts["test:interaction"], "node tests/interaction-smoke.js", "expected npm test:interaction script");

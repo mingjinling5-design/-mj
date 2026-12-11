@@ -4,6 +4,7 @@ const os = require("os");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "daily-bloom-data-map-"));
 process.env.PREVIEW_STATE_FILE = path.join(tempDir, "state.json");
 
@@ -75,7 +76,7 @@ try {
   assert.ok(handoff.includes("docs/FRONTEND_DATA_MAP.md"), "handoff should point to the frontend data map");
   assert.ok(testPlan.includes("FRONTEND_DATA_MAP.md"), "test plan should mention the frontend data map");
   assert.strictEqual(packageJson.scripts["test:data-map"], "node tests/data-map-smoke.js");
-  assert.ok(packageJson.scripts.test.includes("tests/data-map-smoke.js"), "npm test should include data map smoke");
+  assert.ok(hasSuite("tests/data-map-smoke.js"), "test suites should include data map smoke");
 
   console.log("data map smoke ok");
 } finally {

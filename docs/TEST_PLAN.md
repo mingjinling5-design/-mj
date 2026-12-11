@@ -258,7 +258,7 @@ $env:PREVIEW_UI_SCREENSHOT_DIR="F:\VI\preview-screenshots"; npm run test:ui; Rem
 npm run verify
 ```
 
-完整本地验收入口。它会串联 `npm test`、`npm run test:ui`、JS 语法检查和遗留标记扫描，适合作为每次大改、内测前或交付前的基准验证。它不能替代微信开发者工具编译、真机预览、云端接口联调或官方内容安全验收。
+完整本地验收入口。它会串联 `tests/run-all.js`、`tests/preview-ui-smoke.js`、JS 语法检查和遗留标记扫描，适合作为每次大改、内测前或交付前的基准验证。它直接调用当前 node 可执行文件，不依赖 `npm` 在 PATH 上。它不能替代微信开发者工具编译、真机预览、云端接口联调或官方内容安全验收。
 
 ```powershell
 npm run check:delivery
@@ -277,6 +277,10 @@ npm run verify:wechat
 ```powershell
 npm test
 ```
+
+`npm test` 由 `tests/run-all.js` 统一驱动：逐组执行，结尾汇总每组耗时与通过数量，任意一组失败即以非 0 退出码结束。`node tests/run-all.js --with-ui` 会追加浏览器 UI 检查，`node tests/run-all.js --only=core,preview` 只跑指定组。测试组清单以 `tests/support/suites.js` 为唯一来源，各 smoke 测试的"是否纳入默认测试"断言也读它，避免 `package.json` 里再维护一份清单。
+
+核心 smoke 通过 `tests/support/fixed-today.js` 把"今天"固定为 `2026-07-01`（`plantTools.setTodayOverride`）。页面和统计都通过 `plantTools.todayString()` 取当天日期，不固定的话"补写 / 更新 / 枯萎"类断言会随真实运行日期漂移，过了 2026-07-03 就必然失败。新增或调整示例记录时，请同步调整这个常量，而不是依赖当天日期。
 
 覆盖范围：
 

@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -58,7 +59,7 @@ manifest.endpoints.forEach((endpoint) => {
 
 assert.strictEqual(packageJson.scripts["test:openapi"], "node tests/openapi-smoke.js");
 assert.ok(packageJson.scripts["test:api"].includes("tests/openapi-smoke.js"));
-assert.ok(packageJson.scripts.test.includes("tests/openapi-smoke.js"));
+assert.ok(hasSuite("tests/openapi-smoke.js"));
 
 ["README.md", "docs/PREVIEW_API.md", "docs/USAGE.md", "docs/FRONTEND_HANDOFF.md"].forEach((file) => {
   assert.ok(read(file).includes("docs/preview-openapi.json"), `${file} should mention docs/preview-openapi.json`);

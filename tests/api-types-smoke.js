@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
+const { hasSuite } = require("./support/suites");
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -73,7 +74,7 @@ assert.deepStrictEqual(extractApiPathsFromTypes(), extractApiPathsFromManifest()
 
 assert.strictEqual(packageJson.scripts["test:api-types"], "node tests/api-types-smoke.js");
 assert.ok(packageJson.scripts["test:api"].includes("tests/api-types-smoke.js"));
-assert.ok(packageJson.scripts.test.includes("tests/api-types-smoke.js"));
+assert.ok(hasSuite("tests/api-types-smoke.js"));
 
 ["README.md", "docs/PREVIEW_API.md", "docs/USAGE.md", "docs/FRONTEND_HANDOFF.md"].forEach((file) => {
   assert.ok(read(file).includes("preview/api-client.d.ts"), `${file} should mention preview/api-client.d.ts`);

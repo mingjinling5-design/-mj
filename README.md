@@ -101,7 +101,13 @@ npm run verify:wechat
 npm test
 ```
 
-`npm test` 会依次运行核心小程序原型 smoke test、浏览器本地预览 smoke test、轻量静态检查、动态交互检查和植物生成性能基准。预览测试使用临时状态文件，不会覆盖 `preview/.state.json`；静态检查会验证 JSON 可解析、WXML 标签与 `{{ }}` 成对、WXML 事件处理函数存在、`usingComponents` 路径和自定义组件标签一致、WXSS 注释和大括号成对，但不替代微信开发者工具编译。
+`npm test` 由 `tests/run-all.js` 统一驱动，依次运行核心小程序原型 smoke test、浏览器本地预览 smoke test、轻量静态检查、动态交互检查、接口契约检查和植物生成性能基准，最后给出每组耗时与通过数量的汇总；任意一组失败都会以非 0 退出码结束。需要连 UI 检查一起跑时用 `node tests/run-all.js --with-ui`，只跑某几组用 `node tests/run-all.js --only=core,preview`。
+
+核心 smoke test 会把"今天"固定为 `tests/support/fixed-today.js` 里的日期（默认 `2026-07-01`），否则"补写 / 更新 / 枯萎"这类断言会随真实运行日期漂移。改动示例数据或断言时，请同步调整这个常量，而不是依赖当天日期。
+
+预览测试使用临时状态文件，不会覆盖 `preview/.state.json`；静态检查会验证 JSON 可解析、WXML 标签与 `{{ }}` 成对、WXML 事件处理函数存在、`usingComponents` 路径和自定义组件标签一致、WXSS 注释和大括号成对，但不替代微信开发者工具编译。
+
+推送后 GitHub Actions 会在 Node 20 / 22 上自动跑同一套测试（`.github/workflows/ci.yml`），无需 `npm install`。
 
 ```powershell
 npm run test:api
